@@ -1,0 +1,49 @@
+# Real Hyperledger Fabric benchmark of the VeriSched chaincode (D-41). Manual only.
+# Runs the Fabric test network (2 orgs, Raft orderer) at the default 2 s block timeout and at
+# the 0.5 s the simulator now uses, and uploads one JSON result per setting.
+name: fabric-bench
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        batch_timeout: ["2s", "500ms"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Fabric binaries, images and samples
+        run: |
+          curl -sSLO https://raw.githubusercontent.com/hyperledger/fabric/main/scripts/install-fabric.sh
+          chmod +x install-fabric.sh
+          ./install-fabric.sh docker samples binary
+      - name: Set the block timeout
+        run: |
+          sed -i "s/BatchTimeout: 2s/BatchTimeout: ${{ matrix.batch_timeout }}/" fabric-samples/test-network/configtx/configtx.yaml
+          grep -n "BatchTimeout" fabric-samples/test-network/configtx/configtx.yaml
+      - name: Start the network
+        working-directory: fabric-samples/test-network
+        run: ./network.sh up createChannel -c mychannel
+      - name: Deploy the chaincode
+        working-directory: fabric-samples/test-network
+        run: ./network.sh deployCC -ccn verisched -ccp ${{ github.workspace }}/fabric/chaincode -ccl javascript
+      - name: Benchmark
+        working-directory: fabric/bench
+        env:
+          CRYPTO_PATH: ${{ github.workspace }}/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com
+          BATCH_TIMEOUT: ${{ matrix.batch_timeout }}
+        run: |
+          npm install --no-audit --no-fund
+          node bench.js > result-${{ matrix.batch_timeout }}.json
+          cat result-${{ matrix.batch_timeout }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fabric-bench-${{ matrix.batch_timeout }}
+          path: fabric/bench/result-${{ matrix.batch_timeout }}.json

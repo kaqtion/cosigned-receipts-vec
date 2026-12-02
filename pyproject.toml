@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verisched"
+version = "0.1.0"
+description = "Trust-aware task scheduling for churn-prone vehicular edge networks"
+requires-python = ">=3.10"
+# Core simulator has no runtime deps; matplotlib is needed for the figures.
+# Torch and PyTorch Geometric arrive with the GAT encoder in Phase 2b.
+dependencies = ["matplotlib>=3.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+learn = ["torch>=2.2"]
+crypto = ["cryptography>=42"]
+
+[tool.setuptools.packages.find]
+include = ["verisched*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

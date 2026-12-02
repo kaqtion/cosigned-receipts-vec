@@ -1,0 +1,66 @@
+[
+ {
+  "backend": "sim",
+  "seed": 87011,
+  "horizon_s": 20.0,
+  "wall_s": 4.259581804275513,
+  "cold": {
+   "urgent_to_attackers": 0.0,
+   "urgent_missed": 0.19324796274738068,
+   "all_missed": 0.5788051636145302,
+   "urgent_jobs": 859
+  },
+  "steady": {
+   "urgent_to_attackers": 0.0,
+   "urgent_missed": 0.0,
+   "all_missed": 0.0,
+   "urgent_jobs": 0
+  },
+  "receipts_sent": 3454
+ },
+ {
+  "backend": "fabric",
+  "seed": 87011,
+  "horizon_s": 20.0,
+  "wall_s": 20.09083604812622,
+  "cold": {
+   "urgent_to_attackers": 0.0,
+   "urgent_missed": 0.2060535506402794,
+   "all_missed": 0.6037226058240769,
+   "urgent_jobs": 859
+  },
+  "steady": {
+   "urgent_to_attackers": 0.0,
+   "urgent_missed": 0.0,
+   "all_missed": 0.0,
+   "urgent_jobs": 0
+  },
+  "receipts_sent": 3822,
+  "bridge": {
+   "mode": "mock",
+   "transactions": 41,
+   "epochs": 41,
+   "records": 14224,
+   "failures": 0,
+   "last_error": null,
+   "queued": 0,
+   "commit_ms_p50": 4,
+   "commit_ms_p95": 6,
+   "visibility_ms_p50": 4,
+   "visibility_ms_p95": 7
+  },
+  "chain": {
+   "epochs": 41,
+   "records": 14224,
+   "registrations": 116,
+   "receipts": 3822,
+   "rejected_receipts": 0,
+   "trust_updates": 2001,
+   "violations": 45,
+   "refused_registrations": 0,
+   "other_records": 8257
+  },
+  "max_lag_s": 0.08500000000640284,
+  "run_id": "87011-5475f9f72c"
+ }
+]

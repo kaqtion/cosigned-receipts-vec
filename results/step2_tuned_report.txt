@@ -1,0 +1,442 @@
+Stage 2 analysis on tuned gates: 87 cells swapped for their tuned rows (4210 runs); 0 tuned cells incomplete, kept as Stage 2.
+  tuned methods by setting: att10: ['betanet', 'local', 'proposed'], att40: ['betanet', 'local', 'proposed'], default: ['betanet', 'local', 'nognn', 'proposed', 'scalar'], selective: ['operator', 'proposed'], shortstay: ['local', 'proposed']
+
+
+====================================================================================================
+DEFAULT (25% attackers)
+====================================================================================================
+
+Urgent jobs sent to attackers (%), steady state
+attacker               ours     no-trust      per-RSU  Beta-in-net    best rule         Beta          MCT       no GNN scalar trust
+obvious                0.04         0.03         0.07         0.05         0.13         7.38       100.00         0.00         0.04
+subtle                 2.30         1.93         3.08         1.98         7.33        34.13        51.33         0.64         2.96
+camouflaged            5.07         7.87         6.58         3.67         5.83        10.21        29.94         5.05         5.28
+on-off                 8.41        13.89         8.77         9.93        13.55        28.99        38.80         9.28         9.47
+careful*               6.53         7.67         8.26         3.89         7.94        16.52        25.28         6.53         5.59
+delayed*               3.29        22.86         4.17         3.87         9.29        13.19        24.73         3.27         4.18
+manipulation*         21.79        23.36        20.24        20.64        25.10        25.03        25.28        22.36        14.95
+
+Urgent jobs harmed (%)
+attacker               ours     no-trust      per-RSU  Beta-in-net    best rule         Beta          MCT       no GNN scalar trust
+obvious                0.02         0.02         0.04         0.03         0.12         6.78        78.76         0.00         0.02
+subtle                 1.19         0.98         1.61         1.01         4.01        18.00        27.11         0.32         1.55
+camouflaged            2.87         4.41         3.70         2.05         4.09         7.20        20.81         2.91         3.03
+on-off                 1.58         0.53         1.67         0.64         4.98        10.42        14.90         0.84         1.61
+careful*               3.45         4.03         4.32         2.04         4.17         8.40        12.66         3.46         2.99
+delayed*               2.19        13.60         2.83         2.36         7.18         9.68        17.65         2.19         2.75
+manipulation*         10.88        11.67        10.13        10.30        12.62        12.54        12.65        11.17         7.50
+
+Urgent deadlines missed (%)
+attacker               ours     no-trust      per-RSU  Beta-in-net    best rule         Beta          MCT       no GNN scalar trust
+obvious                0.14         0.08         0.14         0.11         2.10         7.28        78.76         0.49         0.18
+subtle                 1.25         1.04         1.68         1.08         4.99        18.09        27.13         0.68         1.62
+camouflaged            2.94         4.51         3.77         2.15         5.19         7.67        20.85         3.19         3.11
+on-off                 1.64         0.59         1.73         0.69         5.85        10.57        14.95         1.10         1.67
+careful*               3.52         4.13         4.38         2.13         5.29         8.73        12.76         3.75         3.07
+delayed*               2.28        13.67         2.92         2.45         8.31        10.08        17.74         2.54         2.85
+manipulation*          0.04         0.07         0.04         0.05         0.65         0.30         0.12         0.21         0.05
+
+Urgent jobs failed: missed or wrong (%)
+attacker               ours     no-trust      per-RSU  Beta-in-net    best rule         Beta          MCT       no GNN scalar trust
+obvious                0.14         0.08         0.14         0.11         2.10         7.28        78.76         0.49         0.18
+subtle                 1.25         1.04         1.68         1.08         4.99        18.09        27.13         0.68         1.62
+camouflaged            2.94         4.51         3.77         2.15         5.19         7.67        20.85         3.19         3.11
+on-off                 1.64         0.59         1.73         0.69         5.85        10.57        14.95         1.10         1.67
+careful*               3.52         4.13         4.38         2.13         5.29         8.73        12.76         3.75         3.07
+delayed*               2.28        13.67         2.92         2.45         8.31        10.08        17.74         2.54         2.85
+manipulation*         10.92        11.73        10.17        10.34        13.17        12.81        12.75        11.37         7.54
+
+All jobs missed (%)
+attacker               ours     no-trust      per-RSU  Beta-in-net    best rule         Beta          MCT       no GNN scalar trust
+obvious                0.24         0.42         0.33         0.32        41.27        31.97        78.93         0.63         0.32
+subtle                 0.38         0.35         0.49         0.35         3.98         9.13         7.24         0.24         0.47
+camouflaged            1.03         1.56         1.30         0.99         7.41         9.83        11.07         1.34         1.15
+on-off                 0.47         0.22         0.50         0.24         4.15         7.15         4.03         0.35         0.49
+careful*               0.94         1.10         1.16         0.59         3.66         6.79         3.28         1.01         0.83
+delayed*               0.63         3.48         0.79         0.67         4.42         7.15         4.52         0.71         0.78
+manipulation*          0.07         0.08         0.08         0.07         2.46         4.66         0.12         0.12         0.07
+
+--- Claim rule, default: ours lower on urgent jobs sent to attackers (Holm over 5 comparators) ---
+attacker                            no-trust                     best rule                          Beta                   Beta-in-net                       per-RSU
+obvious               0.01 [ -0.03,  0.05]         -0.10 [ -0.13, -0.06] W       -7.35 [ -7.38, -7.31] W       -0.01 [ -0.09,  0.06]         -0.04 [ -0.09,  0.01]  
+subtle                0.36 [ -0.19,  0.92]         -5.03 [ -5.59, -4.47] W      -31.83 [-32.40,-31.27] W        0.32 [ -0.52,  1.16]         -0.78 [ -1.67,  0.11]  
+camouflaged          -2.81 [ -3.13, -2.48] W       -0.76 [ -1.11, -0.41] W       -5.15 [ -5.49, -4.80] W        1.40 [  0.73,  2.07] L       -1.51 [ -2.24, -0.77] W
+on-off               -5.48 [ -6.20, -4.76] W       -5.14 [ -5.68, -4.60] W      -20.58 [-21.12,-20.04] W       -1.52 [ -2.45, -0.59] W       -0.36 [ -1.44,  0.73]  
+careful*             -1.14 [ -1.43, -0.84] W       -1.41 [ -1.78, -1.04] W      -10.00 [-10.37, -9.62] W        2.64 [  1.98,  3.30] L       -1.73 [ -2.48, -0.98] W
+delayed*            -19.57 [-20.41,-18.73] W       -6.00 [ -6.29, -5.70] W       -9.90 [-10.19, -9.60] W       -0.57 [ -1.23,  0.09]         -0.88 [ -1.46, -0.29] W
+manipulation*        -1.57 [ -3.34,  0.20]         -3.32 [ -5.05, -1.59] W       -3.24 [ -4.97, -1.51] W        1.14 [ -0.54,  2.82]          1.55 [ -1.00,  4.11]  
+(95% intervals shown; W = ours lower after Holm, L = ours higher after Holm)
+  vs no-trust    : lower on 4/7 (2/3 unseen) ['camouflaged', 'on-off', 'careful', 'delayed'] -> FAIL
+  vs best rule   : lower on 7/7 (3/3 unseen) ['obvious', 'subtle', 'camouflaged', 'on-off', 'careful', 'delayed', 'manipulation'] -> PASS
+  vs Beta        : lower on 7/7 (3/3 unseen) ['obvious', 'subtle', 'camouflaged', 'on-off', 'careful', 'delayed', 'manipulation'] -> PASS
+  vs Beta-in-net : lower on 1/7 (0/3 unseen) ['on-off'] -> FAIL
+  vs per-RSU     : lower on 3/7 (2/3 unseen) ['camouflaged', 'careful', 'delayed'] -> FAIL (reported, not claimed)
+
+Urgent harmed, ours - no-trust (paired)
+  obvious          ours   0.02  no-trust   0.02  diff   0.01 [ -0.02,   0.03]  p=6.1e-01  n=10
+  subtle           ours   1.19  no-trust   0.98  diff   0.21 [ -0.09,   0.52]  p=1.5e-01  n=10
+  camouflaged      ours   2.87  no-trust   4.41  diff  -1.55 [ -1.74,  -1.35]  p=2.5e-08  n=10
+  on-off           ours   1.58  no-trust   0.53  diff   1.05 [  0.86,   1.25]  p=6.6e-07  n=10
+  careful*         ours   3.45  no-trust   4.03  diff  -0.58 [ -0.73,  -0.43]  p=1.1e-05  n=10
+  delayed*         ours   2.19  no-trust  13.60  diff -11.41 [-12.11, -10.71]  p=3.7e-11  n=10
+  manipulation*    ours  10.88  no-trust  11.67  diff  -0.79 [ -1.69,   0.11]  p=7.8e-02  n=10
+
+C2 deadline cost: urgent misses, ours - no-trust (paired)
+  obvious          ours   0.14  no-trust   0.08  diff   0.06 [ -0.00,   0.12]  p=6.1e-02  n=10
+  subtle           ours   1.25  no-trust   1.04  diff   0.21 [ -0.06,   0.48]  p=1.1e-01  n=10
+  camouflaged      ours   2.94  no-trust   4.51  diff  -1.58 [ -1.86,  -1.30]  p=4.7e-07  n=10
+  on-off           ours   1.64  no-trust   0.59  diff   1.05 [  0.88,   1.22]  p=2.2e-07  n=10
+  careful*         ours   3.52  no-trust   4.13  diff  -0.61 [ -0.85,  -0.38]  p=2.1e-04  n=10
+  delayed*         ours   2.28  no-trust  13.67  diff -11.40 [-12.09, -10.71]  p=3.4e-11  n=10
+  manipulation*    ours   0.04  no-trust   0.07  diff  -0.02 [ -0.11,   0.06]  p=5.4e-01  n=10
+
+Urgent failed (missed or wrong), ours - no-trust (paired)
+  obvious          ours   0.14  no-trust   0.08  diff   0.06 [ -0.00,   0.12]  p=6.1e-02  n=10
+  subtle           ours   1.25  no-trust   1.04  diff   0.21 [ -0.06,   0.48]  p=1.1e-01  n=10
+  camouflaged      ours   2.94  no-trust   4.51  diff  -1.58 [ -1.86,  -1.30]  p=4.7e-07  n=10
+  on-off           ours   1.64  no-trust   0.59  diff   1.05 [  0.88,   1.22]  p=2.2e-07  n=10
+  careful*         ours   3.52  no-trust   4.13  diff  -0.61 [ -0.85,  -0.38]  p=2.1e-04  n=10
+  delayed*         ours   2.28  no-trust  13.67  diff -11.40 [-12.09, -10.71]  p=3.4e-11  n=10
+  manipulation*    ours  10.92  no-trust  11.73  diff  -0.81 [ -1.73,   0.11]  p=7.8e-02  n=10
+
+Urgent failed (missed or wrong), ours - Beta
+  obvious          ours   0.14  Beta   7.28  diff  -7.14 [ -7.19,  -7.09]  p=1.1e-19  n=10
+  subtle           ours   1.25  Beta  18.09  diff -16.84 [-17.13, -16.55]  p=4.8e-16  n=10
+  camouflaged      ours   2.94  Beta   7.67  diff  -4.73 [ -4.94,  -4.53]  p=1.8e-12  n=10
+  on-off           ours   1.64  Beta  10.57  diff  -8.94 [ -9.09,  -8.78]  p=3.9e-16  n=10
+  careful*         ours   3.52  Beta   8.73  diff  -5.21 [ -5.38,  -5.03]  p=1.9e-13  n=10
+  delayed*         ours   2.28  Beta  10.08  diff  -7.80 [ -8.02,  -7.58]  p=3.7e-14  n=10
+  manipulation*    ours  10.92  Beta  12.81  diff  -1.89 [ -2.76,  -1.01]  p=8.6e-04  n=10
+
+Urgent failed (missed or wrong), ours - Beta-in-net (paired)
+  obvious          ours   0.14  Beta-in-net   0.11  diff   0.02 [ -0.03,   0.08]  p=3.8e-01  n=10
+  subtle           ours   1.25  Beta-in-net   1.08  diff   0.17 [ -0.28,   0.62]  p=4.1e-01  n=10
+  camouflaged      ours   2.94  Beta-in-net   2.15  diff   0.79 [  0.37,   1.21]  p=2.1e-03  n=10
+  on-off           ours   1.64  Beta-in-net   0.69  diff   0.94 [  0.67,   1.21]  p=2.4e-05  n=10
+  careful*         ours   3.52  Beta-in-net   2.13  diff   1.39 [  1.03,   1.75]  p=1.0e-05  n=10
+  delayed*         ours   2.28  Beta-in-net   2.45  diff  -0.17 [ -0.59,   0.25]  p=3.8e-01  n=10
+  manipulation*    ours  10.92  Beta-in-net  10.34  diff   0.58 [ -0.28,   1.44]  p=1.6e-01  n=10
+
+====================================================================================================
+10% ATTACKERS
+====================================================================================================
+
+Urgent jobs sent to attackers (%), steady state
+attacker               ours     no-trust      per-RSU  Beta-in-net    best rule         Beta
+obvious                0.01         0.01         0.03         0.01         0.02         1.20
+subtle                 0.89         0.62         1.17         0.72         3.07        15.70
+camouflaged            1.98         3.08         2.54         1.50         2.41         4.20
+on-off                 3.75         6.39         3.85         4.79         4.87        13.18
+careful*               2.51         2.97         3.22         1.64         3.15         7.67
+delayed*               1.44        10.49         1.79         1.70         3.84         5.95
+manipulation*         10.17        10.82         9.52         9.77        11.06        11.40
+
+Urgent jobs harmed (%)
+attacker               ours     no-trust      per-RSU  Beta-in-net    best rule         Beta
+obvious                0.01         0.00         0.02         0.00         0.02         1.19
+subtle                 0.44         0.31         0.58         0.36         1.71         8.55
+camouflaged            1.08         1.71         1.39         0.82         1.74         3.05
+on-off                 0.70         0.19         0.71         0.27         1.83         5.06
+careful*               1.30         1.52         1.67         0.83         1.67         4.05
+delayed*               0.93         5.97         1.14         0.93         2.92         4.37
+manipulation*          5.14         5.43         4.84         4.93         5.60         5.73
+
+Urgent deadlines missed (%)
+attacker               ours     no-trust      per-RSU  Beta-in-net    best rule         Beta
+obvious                0.07         0.07         0.08         0.07         0.59         1.69
+subtle                 0.49         0.39         0.63         0.42         2.62         8.82
+camouflaged            1.13         1.80         1.43         0.88         2.66         3.40
+on-off                 0.74         0.26         0.76         0.33         2.57         5.32
+careful*               1.35         1.60         1.72         0.90         2.53         4.44
+delayed*               0.98         6.04         1.19         1.00         3.84         4.72
+manipulation*          0.04         0.07         0.04         0.05         0.67         0.32
+
+Urgent jobs failed: missed or wrong (%)
+attacker               ours     no-trust      per-RSU  Beta-in-net    best rule         Beta
+obvious                0.07         0.07         0.08         0.07         0.59         1.69
+subtle                 0.49         0.39         0.63         0.42         2.62         8.82
+camouflaged            1.13         1.80         1.43         0.88         2.66         3.40
+on-off                 0.74         0.26         0.76         0.33         2.57         5.32
+careful*               1.35         1.60         1.72         0.90         2.53         4.44
+delayed*               0.98         6.04         1.19         1.00         3.84         4.72
+manipulation*          5.19         5.50         4.88         4.98         6.22         6.04
+
+All jobs missed (%)
+attacker               ours     no-trust      per-RSU  Beta-in-net    best rule         Beta
+obvious                0.13         0.19         0.18         0.15        51.14        16.70
+subtle                 0.19         0.17         0.22         0.17         3.13         6.82
+camouflaged            0.43         0.71         0.55         0.43         4.88         6.90
+on-off                 0.25         0.13         0.26         0.15         3.19         5.83
+careful*               0.40         0.46         0.49         0.29         2.90         5.75
+delayed*               0.31         1.57         0.36         0.31         3.37         5.70
+manipulation*          0.07         0.08         0.07         0.07         2.52         4.67
+
+--- Claim rule, att10: ours lower on urgent jobs sent to attackers (Holm over 5 comparators) ---
+attacker                            no-trust                     best rule                          Beta                   Beta-in-net                       per-RSU
+obvious               0.00 [ -0.01,  0.02]         -0.01 [ -0.02, -0.00]         -1.19 [ -1.21, -1.18] W        0.00 [ -0.01,  0.02]         -0.02 [ -0.03,  0.00]  
+subtle                0.27 [  0.01,  0.53]         -2.19 [ -2.43, -1.94] W      -14.81 [-15.06,-14.57] W        0.17 [ -0.14,  0.48]         -0.28 [ -0.62,  0.06]  
+camouflaged          -1.10 [ -1.24, -0.97] W       -0.43 [ -0.57, -0.29] W       -2.21 [ -2.36, -2.07] W        0.48 [  0.18,  0.77] L       -0.56 [ -0.91, -0.20] W
+on-off               -2.63 [ -3.03, -2.24] W       -1.12 [ -1.42, -0.82] W       -9.43 [ -9.73, -9.13] W       -1.03 [ -1.48, -0.58] W       -0.10 [ -0.62,  0.43]  
+careful*             -0.45 [ -0.55, -0.35] W       -0.64 [ -0.76, -0.52] W       -5.16 [ -5.28, -5.04] W        0.88 [  0.56,  1.19] L       -0.70 [ -0.95, -0.46] W
+delayed*             -9.05 [ -9.36, -8.73] W       -2.40 [ -2.52, -2.28] W       -4.51 [ -4.62, -4.39] W       -0.25 [ -0.55,  0.05]         -0.35 [ -0.55, -0.14] W
+manipulation*        -0.65 [ -1.59,  0.30]         -0.89 [ -1.83,  0.06]         -1.23 [ -2.18, -0.28]          0.40 [ -0.59,  1.40]          0.65 [ -0.56,  1.86]  
+(95% intervals shown; W = ours lower after Holm, L = ours higher after Holm)
+  vs no-trust    : lower on 4/7 (2/3 unseen) ['camouflaged', 'on-off', 'careful', 'delayed'] -> FAIL
+  vs best rule   : lower on 5/7 (2/3 unseen) ['subtle', 'camouflaged', 'on-off', 'careful', 'delayed'] -> PASS
+  vs Beta        : lower on 6/7 (2/3 unseen) ['obvious', 'subtle', 'camouflaged', 'on-off', 'careful', 'delayed'] -> PASS
+  vs Beta-in-net : lower on 1/7 (0/3 unseen) ['on-off'] -> FAIL
+  vs per-RSU     : lower on 3/7 (2/3 unseen) ['camouflaged', 'careful', 'delayed'] -> FAIL (reported, not claimed)
+
+Urgent harmed, ours - no-trust (paired)
+  obvious          ours   0.01  no-trust   0.00  diff   0.00 [ -0.00,   0.01]  p=2.4e-01  n=10
+  subtle           ours   0.44  no-trust   0.31  diff   0.12 [ -0.01,   0.25]  p=6.9e-02  n=10
+  camouflaged      ours   1.08  no-trust   1.71  diff  -0.63 [ -0.71,  -0.56]  p=1.5e-08  n=10
+  on-off           ours   0.70  no-trust   0.19  diff   0.51 [  0.41,   0.61]  p=1.4e-06  n=10
+  careful*         ours   1.30  no-trust   1.52  diff  -0.22 [ -0.28,  -0.16]  p=9.9e-06  n=10
+  delayed*         ours   0.93  no-trust   5.97  diff  -5.04 [ -5.28,  -4.79]  p=4.9e-12  n=10
+  manipulation*    ours   5.14  no-trust   5.43  diff  -0.29 [ -0.75,   0.17]  p=1.9e-01  n=10
+
+C2 deadline cost: urgent misses, ours - no-trust (paired)
+  obvious          ours   0.07  no-trust   0.07  diff   0.00 [ -0.08,   0.08]  p=1.0e+00  n=10
+  subtle           ours   0.49  no-trust   0.39  diff   0.09 [ -0.01,   0.20]  p=7.8e-02  n=10
+  camouflaged      ours   1.13  no-trust   1.80  diff  -0.67 [ -0.83,  -0.51]  p=5.4e-06  n=10
+  on-off           ours   0.74  no-trust   0.26  diff   0.49 [  0.39,   0.58]  p=1.1e-06  n=10
+  careful*         ours   1.35  no-trust   1.60  diff  -0.26 [ -0.40,  -0.11]  p=2.9e-03  n=10
+  delayed*         ours   0.98  no-trust   6.04  diff  -5.06 [ -5.33,  -4.80]  p=9.5e-12  n=10
+  manipulation*    ours   0.04  no-trust   0.07  diff  -0.03 [ -0.13,   0.06]  p=4.8e-01  n=10
+
+Urgent failed (missed or wrong), ours - no-trust (paired)
+  obvious          ours   0.07  no-trust   0.07  diff   0.00 [ -0.08,   0.08]  p=1.0e+00  n=10
+  subtle           ours   0.49  no-trust   0.39  diff   0.09 [ -0.01,   0.20]  p=7.8e-02  n=10
+  camouflaged      ours   1.13  no-trust   1.80  diff  -0.67 [ -0.83,  -0.51]  p=5.4e-06  n=10
+  on-off           ours   0.74  no-trust   0.26  diff   0.49 [  0.39,   0.58]  p=1.1e-06  n=10
+  careful*         ours   1.35  no-trust   1.60  diff  -0.26 [ -0.40,  -0.11]  p=2.9e-03  n=10
+  delayed*         ours   0.98  no-trust   6.04  diff  -5.06 [ -5.33,  -4.80]  p=9.5e-12  n=10
+  manipulation*    ours   5.19  no-trust   5.50  diff  -0.32 [ -0.82,   0.18]  p=1.8e-01  n=10
+
+Urgent failed (missed or wrong), ours - Beta
+  obvious          ours   0.07  Beta   1.69  diff  -1.61 [ -1.64,  -1.59]  p=9.7e-17  n=10
+  subtle           ours   0.49  Beta   8.82  diff  -8.33 [ -8.45,  -8.21]  p=6.1e-17  n=10
+  camouflaged      ours   1.13  Beta   3.40  diff  -2.27 [ -2.36,  -2.19]  p=3.8e-13  n=10
+  on-off           ours   0.74  Beta   5.32  diff  -4.58 [ -4.65,  -4.50]  p=2.6e-16  n=10
+  careful*         ours   1.35  Beta   4.44  diff  -3.09 [ -3.16,  -3.03]  p=2.2e-15  n=10
+  delayed*         ours   0.98  Beta   4.72  diff  -3.75 [ -3.83,  -3.67]  p=3.1e-15  n=10
+  manipulation*    ours   5.19  Beta   6.04  diff  -0.85 [ -1.32,  -0.38]  p=2.7e-03  n=10
+
+Urgent failed (missed or wrong), ours - Beta-in-net (paired)
+  obvious          ours   0.07  Beta-in-net   0.07  diff   0.01 [ -0.02,   0.03]  p=5.6e-01  n=10
+  subtle           ours   0.49  Beta-in-net   0.42  diff   0.07 [ -0.09,   0.23]  p=3.5e-01  n=10
+  camouflaged      ours   1.13  Beta-in-net   0.88  diff   0.25 [  0.08,   0.42]  p=9.3e-03  n=10
+  on-off           ours   0.74  Beta-in-net   0.33  diff   0.41 [  0.29,   0.53]  p=3.4e-05  n=10
+  careful*         ours   1.35  Beta-in-net   0.90  diff   0.45 [  0.27,   0.63]  p=3.0e-04  n=10
+  delayed*         ours   0.98  Beta-in-net   1.00  diff  -0.02 [ -0.22,   0.18]  p=8.2e-01  n=10
+  manipulation*    ours   5.19  Beta-in-net   4.98  diff   0.21 [ -0.29,   0.70]  p=3.7e-01  n=10
+
+====================================================================================================
+40% ATTACKERS
+====================================================================================================
+
+Urgent jobs sent to attackers (%), steady state
+attacker               ours     no-trust      per-RSU  Beta-in-net    best rule         Beta
+obvious                0.09         0.14         0.16         0.12         0.14        18.74
+subtle                 3.96         4.07         5.29         3.62        12.99        47.59
+camouflaged            8.54        12.98        10.67         6.07         9.18        16.63
+on-off                13.21        21.58        14.30        15.09        22.45        42.02
+careful*              10.59        12.67        13.23         6.48        13.27        26.55
+delayed*               5.50        35.00         6.88         6.57        14.03        21.93
+manipulation*         32.11        35.82        30.31        31.10        37.44        38.16
+
+Urgent jobs harmed (%)
+attacker               ours     no-trust      per-RSU  Beta-in-net    best rule         Beta
+obvious                0.05         0.08         0.09         0.07         0.11        15.87
+subtle                 2.11         2.14         2.84         1.92         7.19        24.97
+camouflaged            4.74         7.06         5.92         3.47         6.30        11.56
+on-off                 2.58         1.17         2.69         1.17         7.99        14.21
+careful*               5.49         6.49         6.78         3.44         6.96        13.35
+delayed*               3.72        20.90         4.69         4.07        11.21        15.93
+manipulation*         16.04        17.91        15.14        15.55        18.80        19.03
+
+Urgent deadlines missed (%)
+attacker               ours     no-trust      per-RSU  Beta-in-net    best rule         Beta
+obvious                0.26         0.16         0.31         0.19         3.49        16.02
+subtle                 2.18         2.20         2.92         1.99         8.82        25.03
+camouflaged            4.83         7.19         6.01         3.58         8.57        12.06
+on-off                 2.64         1.23         2.76         1.23         9.20        14.42
+careful*               5.57         6.62         6.86         3.54         8.81        13.84
+delayed*               3.84        20.95         4.82         4.19        13.03        16.44
+manipulation*          0.05         0.08         0.05         0.05         0.63         0.27
+
+Urgent jobs failed: missed or wrong (%)
+attacker               ours     no-trust      per-RSU  Beta-in-net    best rule         Beta
+obvious                0.26         0.16         0.31         0.19         3.49        16.02
+subtle                 2.18         2.20         2.92         1.99         8.82        25.03
+camouflaged            4.83         7.19         6.01         3.58         8.57        12.06
+on-off                 2.64         1.23         2.76         1.23         9.20        14.42
+careful*               5.57         6.62         6.86         3.54         8.81        13.84
+delayed*               3.84        20.95         4.82         4.19        13.03        16.44
+manipulation*         16.08        17.98        15.18        15.60        19.23        19.24
+
+All jobs missed (%)
+attacker               ours     no-trust      per-RSU  Beta-in-net    best rule         Beta
+obvious                0.38         0.72         0.49         0.49        35.43        34.48
+subtle                 0.62         0.64         0.81         0.59         5.12        10.72
+camouflaged            1.64         2.39         2.02         1.60         9.79        12.25
+on-off                 0.73         0.39         0.76         0.38         5.08         8.13
+careful*               1.46         1.72         1.78         0.95         4.58         7.96
+delayed*               1.03         5.30         1.27         1.11         5.64         8.68
+manipulation*          0.08         0.08         0.08         0.07         2.54         4.65
+
+--- Claim rule, att40: ours lower on urgent jobs sent to attackers (Holm over 5 comparators) ---
+attacker                            no-trust                     best rule                          Beta                   Beta-in-net                       per-RSU
+obvious              -0.05 [ -0.15,  0.05]         -0.06 [ -0.14,  0.02]        -18.65 [-18.73,-18.57] W       -0.03 [ -0.21,  0.14]         -0.08 [ -0.18,  0.03]  
+subtle               -0.11 [ -0.88,  0.67]         -9.03 [ -9.98, -8.08] W      -43.63 [-44.58,-42.68] W        0.34 [ -1.12,  1.81]         -1.32 [ -2.82,  0.18]  
+camouflaged          -4.44 [ -4.84, -4.04] W       -0.64 [ -1.16, -0.12] W       -8.09 [ -8.61, -7.57] W        2.47 [  1.34,  3.60] L       -2.13 [ -3.20, -1.06] W
+on-off               -8.37 [ -9.44, -7.29] W       -9.23 [ -9.91, -8.55] W      -28.81 [-29.49,-28.13] W       -1.87 [ -3.44, -0.31] W       -1.08 [ -2.73,  0.56]  
+careful*             -2.08 [ -2.62, -1.53] W       -2.67 [ -3.24, -2.10] W      -15.96 [-16.53,-15.39] W        4.11 [  3.00,  5.22] L       -2.64 [ -3.83, -1.44] W
+delayed*            -29.51 [-30.92,-28.10] W       -8.53 [ -9.03, -8.04] W      -16.43 [-16.93,-15.94] W       -1.07 [ -2.19,  0.05]         -1.39 [ -2.35, -0.42] W
+manipulation*        -3.71 [ -6.45, -0.97] W       -5.32 [ -7.58, -3.06] W       -6.05 [ -8.31, -3.79] W        1.02 [ -1.53,  3.56]          1.80 [ -1.47,  5.07]  
+(95% intervals shown; W = ours lower after Holm, L = ours higher after Holm)
+  vs no-trust    : lower on 5/7 (3/3 unseen) ['camouflaged', 'on-off', 'careful', 'delayed', 'manipulation'] -> PASS
+  vs best rule   : lower on 6/7 (3/3 unseen) ['subtle', 'camouflaged', 'on-off', 'careful', 'delayed', 'manipulation'] -> PASS
+  vs Beta        : lower on 7/7 (3/3 unseen) ['obvious', 'subtle', 'camouflaged', 'on-off', 'careful', 'delayed', 'manipulation'] -> PASS
+  vs Beta-in-net : lower on 1/7 (0/3 unseen) ['on-off'] -> FAIL
+  vs per-RSU     : lower on 3/7 (2/3 unseen) ['camouflaged', 'careful', 'delayed'] -> FAIL (reported, not claimed)
+
+Urgent harmed, ours - no-trust (paired)
+  obvious          ours   0.05  no-trust   0.08  diff  -0.03 [ -0.09,   0.02]  p=1.8e-01  n=10
+  subtle           ours   2.11  no-trust   2.14  diff  -0.02 [ -0.47,   0.42]  p=9.0e-01  n=10
+  camouflaged      ours   4.74  no-trust   7.06  diff  -2.32 [ -2.58,  -2.06]  p=8.0e-09  n=10
+  on-off           ours   2.58  no-trust   1.17  diff   1.41 [  1.09,   1.74]  p=4.0e-06  n=10
+  careful*         ours   5.49  no-trust   6.49  diff  -1.01 [ -1.27,  -0.74]  p=1.3e-05  n=10
+  delayed*         ours   3.72  no-trust  20.90  diff -17.18 [-18.28, -16.08]  p=5.9e-11  n=10
+  manipulation*    ours  16.04  no-trust  17.91  diff  -1.88 [ -3.23,  -0.52]  p=1.2e-02  n=10
+
+C2 deadline cost: urgent misses, ours - no-trust (paired)
+  obvious          ours   0.26  no-trust   0.16  diff   0.09 [  0.01,   0.17]  p=3.3e-02  n=10
+  subtle           ours   2.18  no-trust   2.20  diff  -0.02 [ -0.42,   0.38]  p=9.1e-01  n=10
+  camouflaged      ours   4.83  no-trust   7.19  diff  -2.36 [ -2.69,  -2.03]  p=5.9e-08  n=10
+  on-off           ours   2.64  no-trust   1.23  diff   1.41 [  1.13,   1.69]  p=1.4e-06  n=10
+  careful*         ours   5.57  no-trust   6.62  diff  -1.05 [ -1.43,  -0.68]  p=1.4e-04  n=10
+  delayed*         ours   3.84  no-trust  20.95  diff -17.11 [-18.21, -16.01]  p=6.0e-11  n=10
+  manipulation*    ours   0.05  no-trust   0.08  diff  -0.03 [ -0.12,   0.06]  p=4.9e-01  n=10
+
+Urgent failed (missed or wrong), ours - no-trust (paired)
+  obvious          ours   0.26  no-trust   0.16  diff   0.09 [  0.01,   0.17]  p=3.3e-02  n=10
+  subtle           ours   2.18  no-trust   2.20  diff  -0.02 [ -0.42,   0.38]  p=9.1e-01  n=10
+  camouflaged      ours   4.83  no-trust   7.19  diff  -2.36 [ -2.69,  -2.03]  p=5.9e-08  n=10
+  on-off           ours   2.64  no-trust   1.23  diff   1.41 [  1.13,   1.69]  p=1.4e-06  n=10
+  careful*         ours   5.57  no-trust   6.62  diff  -1.05 [ -1.43,  -0.68]  p=1.4e-04  n=10
+  delayed*         ours   3.84  no-trust  20.95  diff -17.11 [-18.21, -16.01]  p=6.0e-11  n=10
+  manipulation*    ours  16.08  no-trust  17.98  diff  -1.90 [ -3.27,  -0.53]  p=1.2e-02  n=10
+
+Urgent failed (missed or wrong), ours - Beta
+  obvious          ours   0.26  Beta  16.02  diff -15.76 [-15.83, -15.68]  p=4.1e-21  n=10
+  subtle           ours   2.18  Beta  25.03  diff -22.85 [-23.38, -22.32]  p=6.3e-15  n=10
+  camouflaged      ours   4.83  Beta  12.06  diff  -7.23 [ -7.53,  -6.92]  p=1.5e-12  n=10
+  on-off           ours   2.64  Beta  14.42  diff -11.77 [-12.06, -11.49]  p=9.9e-15  n=10
+  careful*         ours   5.57  Beta  13.84  diff  -8.27 [ -8.54,  -8.01]  p=1.2e-13  n=10
+  delayed*         ours   3.84  Beta  16.44  diff -12.60 [-13.00, -12.20]  p=1.1e-13  n=10
+  manipulation*    ours  16.08  Beta  19.24  diff  -3.17 [ -4.29,  -2.04]  p=1.3e-04  n=10
+
+Urgent failed (missed or wrong), ours - Beta-in-net (paired)
+  obvious          ours   0.26  Beta-in-net   0.19  diff   0.06 [ -0.02,   0.14]  p=1.0e-01  n=10
+  subtle           ours   2.18  Beta-in-net   1.99  diff   0.19 [ -0.63,   1.01]  p=6.1e-01  n=10
+  camouflaged      ours   4.83  Beta-in-net   3.58  diff   1.25 [  0.56,   1.94]  p=2.6e-03  n=10
+  on-off           ours   2.64  Beta-in-net   1.23  diff   1.41 [  0.93,   1.89]  p=9.9e-05  n=10
+  careful*         ours   5.57  Beta-in-net   3.54  diff   2.03 [  1.47,   2.59]  p=1.9e-05  n=10
+  delayed*         ours   3.84  Beta-in-net   4.19  diff  -0.35 [ -1.05,   0.35]  p=2.9e-01  n=10
+  manipulation*    ours  16.08  Beta-in-net  15.60  diff   0.48 [ -0.80,   1.75]  p=4.2e-01  n=10
+
+====================================================================================================
+DEFAULT: rule as built vs tuned; ablations (C6)
+====================================================================================================
+
+Urgent to attackers, ours - rule AS BUILT
+  obvious          ours   0.04  best rule   0.04  diff  -0.00 [ -0.04,   0.03]  p=8.5e-01  n=10
+  subtle           ours   2.30  best rule   8.77  diff  -6.47 [ -7.03,  -5.91]  p=8.9e-10  n=10
+  camouflaged      ours   5.07  best rule   5.72  diff  -0.65 [ -1.00,  -0.30]  p=2.2e-03  n=10
+  on-off           ours   8.41  best rule  14.51  diff  -6.10 [ -6.64,  -5.56]  p=1.0e-09  n=10
+  careful*         ours   6.53  best rule   8.38  diff  -1.85 [ -2.23,  -1.48]  p=1.3e-06  n=10
+  delayed*         ours   3.29  best rule  10.77  diff  -7.48 [ -7.78,  -7.18]  p=7.9e-13  n=10
+  manipulation*    ours  21.79  best rule  25.27  diff  -3.48 [ -5.21,  -1.75]  p=1.4e-03  n=10
+
+C6 urgent to attackers, ours - no GNN (paired, 8 nets)
+  obvious          ours   0.04  no GNN   0.00  diff   0.04 [ -0.01,   0.09]  p=8.2e-02  n=8
+  subtle           ours   2.30  no GNN   0.64  diff   1.71 [  1.02,   2.41]  p=6.3e-04  n=8
+  camouflaged      ours   5.07  no GNN   5.05  diff   0.08 [ -0.67,   0.83]  p=8.0e-01  n=8
+  on-off           ours   8.41  no GNN   9.28  diff  -0.65 [ -1.84,   0.55]  p=2.4e-01  n=8
+  careful*         ours   6.53  no GNN   6.53  diff   0.04 [ -0.82,   0.90]  p=9.1e-01  n=8
+  delayed*         ours   3.29  no GNN   3.27  diff   0.01 [ -0.54,   0.56]  p=9.7e-01  n=8
+  manipulation*    ours  21.79  no GNN  22.36  diff  -0.60 [ -3.33,   2.12]  p=6.2e-01  n=8
+
+C6 urgent to attackers, ours - scalar trust (paired, 8 nets)
+  obvious          ours   0.04  scalar trust   0.04  diff   0.01 [ -0.05,   0.06]  p=8.2e-01  n=8
+  subtle           ours   2.30  scalar trust   2.96  diff  -0.60 [ -1.82,   0.61]  p=2.8e-01  n=8
+  camouflaged      ours   5.07  scalar trust   5.28  diff  -0.15 [ -0.73,   0.43]  p=5.6e-01  n=8
+  on-off           ours   8.41  scalar trust   9.47  diff  -0.85 [ -2.09,   0.40]  p=1.5e-01  n=8
+  careful*         ours   6.53  scalar trust   5.59  diff   0.99 [  0.38,   1.59]  p=6.3e-03  n=8
+  delayed*         ours   3.29  scalar trust   4.18  diff  -0.90 [ -1.54,  -0.26]  p=1.3e-02  n=8
+  manipulation*    ours  21.79  scalar trust  14.95  diff   6.81 [  4.58,   9.03]  p=1.7e-04  n=8
+
+C6 urgent misses, ours - no GNN
+  obvious          ours   0.14  no GNN   0.49  diff  -0.33 [ -0.84,   0.18]  p=1.7e-01  n=8
+  subtle           ours   1.25  no GNN   0.68  diff   0.61 [ -0.04,   1.26]  p=6.3e-02  n=8
+  camouflaged      ours   2.94  no GNN   3.19  diff  -0.23 [ -0.86,   0.41]  p=4.2e-01  n=8
+  on-off           ours   1.64  no GNN   1.10  diff   0.58 [  0.20,   0.96]  p=8.6e-03  n=8
+  careful*         ours   3.52  no GNN   3.75  diff  -0.20 [ -0.79,   0.39]  p=4.4e-01  n=8
+  delayed*         ours   2.28  no GNN   2.54  diff  -0.25 [ -0.82,   0.32]  p=3.3e-01  n=8
+  manipulation*    ours   0.04  no GNN   0.21  diff  -0.16 [ -0.43,   0.10]  p=1.9e-01  n=8
+
+C6 urgent misses, ours - scalar trust
+  obvious          ours   0.14  scalar trust   0.18  diff  -0.03 [ -0.16,   0.11]  p=6.7e-01  n=8
+  subtle           ours   1.25  scalar trust   1.62  diff  -0.33 [ -0.96,   0.30]  p=2.5e-01  n=8
+  camouflaged      ours   2.94  scalar trust   3.11  diff  -0.15 [ -0.48,   0.19]  p=3.4e-01  n=8
+  on-off           ours   1.64  scalar trust   1.67  diff   0.02 [ -0.43,   0.47]  p=9.3e-01  n=8
+  careful*         ours   3.52  scalar trust   3.07  diff   0.48 [  0.20,   0.77]  p=5.1e-03  n=8
+  delayed*         ours   2.28  scalar trust   2.85  diff  -0.57 [ -1.00,  -0.14]  p=1.6e-02  n=8
+  manipulation*    ours   0.04  scalar trust   0.05  diff   0.00 [ -0.03,   0.04]  p=9.9e-01  n=8
+
+====================================================================================================
+C3 SHORT STAYS (10 s)
+====================================================================================================
+
+urgent to attackers: ours - per-RSU (paired)
+  camouflaged      ours   6.32  per-RSU   7.81  diff  -1.49 [ -2.33,  -0.64]  p=3.2e-03  n=10
+  careful*         ours   8.02  per-RSU   9.75  diff  -1.73 [ -2.69,  -0.77]  p=2.8e-03  n=10
+
+urgent to attackers: ours - no-trust (paired)
+  camouflaged      ours   6.32  no-trust   9.89  diff  -3.57 [ -3.96,  -3.19]  p=6.1e-09  n=10
+  careful*         ours   8.02  no-trust   9.69  diff  -1.66 [ -2.14,  -1.19]  p=2.4e-05  n=10
+
+urgent harmed: ours - per-RSU (paired)
+  camouflaged      ours   3.51  per-RSU   4.36  diff  -0.85 [ -1.33,  -0.36]  p=3.4e-03  n=10
+  careful*         ours   4.20  per-RSU   5.07  diff  -0.87 [ -1.35,  -0.40]  p=2.5e-03  n=10
+
+urgent harmed: ours - no-trust (paired)
+  camouflaged      ours   3.51  no-trust   5.38  diff  -1.86 [ -2.07,  -1.66]  p=6.9e-09  n=10
+  careful*         ours   4.20  no-trust   5.00  diff  -0.81 [ -1.04,  -0.57]  p=3.0e-05  n=10
+
+urgent misses: ours - per-RSU (paired)
+  camouflaged      ours   3.58  per-RSU   4.43  diff  -0.86 [ -1.32,  -0.39]  p=2.4e-03  n=10
+  careful*         ours   4.26  per-RSU   5.14  diff  -0.88 [ -1.35,  -0.41]  p=2.2e-03  n=10
+
+urgent misses: ours - no-trust (paired)
+  camouflaged      ours   3.58  no-trust   5.48  diff  -1.90 [ -2.15,  -1.65]  p=3.4e-08  n=10
+  careful*         ours   4.26  no-trust   5.10  diff  -0.84 [ -1.11,  -0.57]  p=6.1e-05  n=10
+
+====================================================================================================
+C4 OPERATOR-SELECTIVE (shown, not claimed): urgent jobs sent to an attacker cheating that car's operator
+====================================================================================================
+  selective        ours   6.27  per-operator  13.23  no-trust   7.17  rule shared   7.71  rule per-op  14.69
+  selective-one    ours   3.42  per-operator   2.40  no-trust   3.49  rule shared   3.67  rule per-op   2.64
+  selective-move   ours   3.85  per-operator   2.67  no-trust   3.87  rule shared   4.54  rule per-op   3.07
+
+ours - per-operator (paired)
+  selective        ours   6.27  per-operator  13.23  diff  -6.96 [ -7.98,  -5.94]  p=8.8e-08  n=10
+  selective-one    ours   3.42  per-operator   2.40  diff   1.02 [  0.85,   1.20]  p=3.4e-07  n=10
+  selective-move   ours   3.85  per-operator   2.67  diff   1.18 [  0.99,   1.38]  p=2.5e-07  n=10
+
+ours - no-trust (paired)
+  selective        ours   6.27  no-trust   7.17  diff  -0.90 [ -1.16,  -0.63]  p=3.3e-05  n=10
+  selective-one    ours   3.42  no-trust   3.49  diff  -0.07 [ -0.28,   0.14]  p=4.7e-01  n=10
+  selective-move   ours   3.85  no-trust   3.87  diff  -0.02 [ -0.31,   0.28]  p=8.9e-01  n=10

@@ -1,0 +1,81 @@
+# The final evaluation on a real Hyperledger Fabric network (D-48). Manual only.
+# One job per attacker for the trust-threshold rule (5 held-out seeds x 300 s each), plus a trial
+# job for the learned scheduler that measures whether it keeps the wall-clock pace. Every job
+# brings up its own Fabric test network (2 organisations, Raft, 0.5 s blocks), deploys the
+# VeriSched chaincode, starts fabric/bridge and runs experiments/fabric_eval.py.
+name: fabric-eval
+
+on:
+  workflow_dispatch:
+    inputs:
+      horizon:
+        description: "Seconds of traffic per run"
+        default: "300"
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { policy: rule, attack: obvious, seeds: "86011,86017,86027,86029,86041" }
+          - { policy: rule, attack: subtle, seeds: "86011,86017,86027,86029,86041" }
+          - { policy: rule, attack: camouflaged, seeds: "86011,86017,86027,86029,86041" }
+          - { policy: rule, attack: careful, seeds: "86011,86017,86027,86029,86041" }
+          - { policy: ai, attack: camouflaged, seeds: "86011,86017" }
+    name: ${{ matrix.policy }} ${{ matrix.attack }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Fabric binaries, images and samples
+        run: |
+          curl -sSLO https://raw.githubusercontent.com/hyperledger/fabric/main/scripts/install-fabric.sh
+          chmod +x install-fabric.sh
+          ./install-fabric.sh docker samples binary
+      - name: Use 0.5 s blocks, as the design does
+        run: |
+          sed -i "s/BatchTimeout: 2s/BatchTimeout: 500ms/" fabric-samples/test-network/configtx/configtx.yaml
+          grep -n "BatchTimeout" fabric-samples/test-network/configtx/configtx.yaml
+      - name: Start the network
+        working-directory: fabric-samples/test-network
+        run: ./network.sh up createChannel -c mychannel
+      - name: Deploy the chaincode
+        working-directory: fabric-samples/test-network
+        run: ./network.sh deployCC -ccn verisched -ccp ${{ github.workspace }}/fabric/chaincode -ccl javascript
+      - name: Start the bridge
+        working-directory: fabric/bridge
+        env:
+          CRYPTO_PATH: ${{ github.workspace }}/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com
+        run: |
+          npm install --no-audit --no-fund
+          nohup node server.js > bridge.log 2>&1 &
+          for i in $(seq 1 60); do curl -s localhost:7700/stats && break; sleep 1; done
+          echo
+      - name: Install the simulator
+        run: |
+          if [ "${{ matrix.policy }}" = "ai" ]; then
+            pip install torch --index-url https://download.pytorch.org/whl/cpu
+          fi
+          pip install -e .
+      - name: Run the evaluation
+        run: |
+          python -u -m experiments.fabric_eval --attack ${{ matrix.attack }} --policy ${{ matrix.policy }} \
+            --seeds ${{ matrix.seeds }} --horizon ${{ inputs.horizon }} \
+            --model data/models/8_camouflaged_93000.pt
+      - name: Bridge log
+        if: always()
+        run: tail -n 50 fabric/bridge/bridge.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fabric-eval-${{ matrix.policy }}-${{ matrix.attack }}
+          path: |
+            results/fabric_eval_*.json
+            fabric/bridge/bridge.log

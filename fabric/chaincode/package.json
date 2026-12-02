@@ -1,0 +1,12 @@
+{
+  "name": "verisched",
+  "version": "1.0.0",
+  "description": "VeriSched-VEC ledger rules as Hyperledger Fabric chaincode",
+  "main": "index.js",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "fabric-chaincode-node start" },
+  "dependencies": {
+    "fabric-contract-api": "^2.5.4",
+    "fabric-shim": "^2.5.4"
+  }
+}

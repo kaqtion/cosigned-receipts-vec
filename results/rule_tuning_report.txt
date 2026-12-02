@@ -1,0 +1,20 @@
+4f7e11f Analysis plan v2: per-RSU trained, rule tuned on training window, framing and starting-trust settings, network count pending sizing pilot, GPU check inconclusive
+  rule: margin  urgent failed  urgent to attackers  all missed (%, mean of 5 seeds)
+    0.00     2.65     5.72    50.68
+    0.05     2.69     4.92    45.77
+    0.10     3.59     4.84    39.35
+    0.15    27.13     4.96    37.52
+    0.20    53.53     7.56    39.14
+    0.30    69.62     8.85    50.58
+    -> margin 0.05 (urgent failed 2.69%, to attackers 4.92%)
+  beta: margin  urgent failed  urgent to attackers  all missed (%, mean of 5 seeds)
+    0.00    13.18    25.89    33.74
+    0.05    12.83    23.22    22.44
+    0.10    11.93    20.84    18.72
+    0.15    10.18    18.20    15.89
+    0.20     9.41    16.26    13.99
+    0.30    17.39    10.27    14.93
+    -> margin 0.20 (urgent failed 9.41%, to attackers 16.26%)
+  wrote C:\Users\rishi\Documents\Projects\ai-task-scheduling\results\rule_tuning.json: {'rule': 0.05, 'beta': 0.2}
+
+[exited with code 0]

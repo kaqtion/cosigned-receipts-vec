@@ -1,0 +1,32 @@
+Tuned default rerun, test seeds, ours vs Beta inside our scheduler (docs/tuning-plan.md 6.2)
+Values in %, mean over networks of each network's mean over 5 seeds; diffs ours - Beta, 95% t-interval.
+
+attacker                   to attackers             urgent failed             urgent missed            honest refused         attackers refused                all missed
+obvious                    0.04 /  0.05              0.14 /  0.11              0.14 /  0.11              2.49 /  2.36             42.81 /  2.18              0.24 /  0.32
+subtle                     2.30 /  1.98              1.25 /  1.08              1.25 /  1.08              2.50 /  2.37             15.15 / 12.40              0.38 /  0.35
+camouflaged                5.07 /  3.67              2.94 /  2.15              2.94 /  2.15              2.48 /  2.37             24.55 / 20.45              1.03 /  0.99
+on-off                     8.41 /  9.93              1.64 /  0.69              1.64 /  0.69              2.51 /  2.33             12.93 /  2.87              0.47 /  0.24
+careful                    6.53 /  3.89              3.52 /  2.13              3.52 /  2.13              2.54 /  2.37             24.67 / 20.25              0.94 /  0.59
+delayed                    3.29 /  3.87              2.28 /  2.45              2.28 /  2.45              2.49 /  2.36             18.25 / 28.23              0.63 /  0.67
+manipulation              21.79 / 20.64             10.92 / 10.34              0.04 /  0.05              2.50 /  2.35              4.07 /  2.03              0.07 /  0.07
+
+Stage 2 (untuned gate) for reference, ours / Beta:
+obvious                    0.01 /  0.14              1.94 /  0.66              1.94 /  0.66             68.72 / 58.88
+subtle                     1.21 /  1.79              2.44 /  1.24              2.44 /  1.24             70.38 / 60.89
+camouflaged                3.61 /  3.02              3.70 /  1.99              3.70 /  1.99             70.15 / 60.09
+on-off                     6.64 /  9.27              2.52 /  0.97              2.52 /  0.97             70.31 / 60.66
+careful                    5.23 /  3.43              4.38 /  2.07              4.38 /  2.07             70.32 / 59.88
+delayed                    3.66 /  3.09              4.30 /  2.30              4.30 /  2.30             69.81 / 59.52
+manipulation              22.60 / 19.86             11.87 / 10.06              0.58 /  0.18             70.38 / 60.59
+
+attacker                 to attackers diff [CI] p            failed diff [CI]  verdict
+obvious         -0.01 [ -0.09,  +0.06] p=0.7119      +0.02 [ -0.03,  +0.08]  no difference shown
+subtle          +0.32 [ -0.52,  +1.16] p=0.4089      +0.17 [ -0.28,  +0.62]  no difference shown
+camouflaged     +1.40 [ +0.73,  +2.07] p=0.0011*     +0.79 [ +0.37,  +1.21]  ours worse
+on-off          -1.52 [ -2.45,  -0.59] p=0.0049*     +0.94 [ +0.67,  +1.21]  ours worse
+careful         +2.64 [ +1.98,  +3.30] p=0.0000*     +1.39 [ +1.03,  +1.75]  ours worse
+delayed         -0.57 [ -1.23,  +0.09] p=0.0808      -0.17 [ -0.59,  +0.25]  no difference shown
+manipulation    +1.14 [ -0.54,  +2.82] p=0.1582      +0.58 [ -0.28,  +1.44]  no difference shown
+
+* significant after Holm over 7 attackers. Margin for urgent failed: +0.5 points.
+Overall: ours better 0/7, no difference shown 4/7, ours worse 3/7

@@ -1,0 +1,10 @@
+{
+ "proposed": {
+  "sc": 0.45,
+  "fallback": false
+ },
+ "betanet": {
+  "sc": 0.5,
+  "fallback": false
+ }
+}

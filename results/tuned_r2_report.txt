@@ -1,0 +1,35 @@
+A3 under rule R2 (ours under R2; Beta-in-net stored, R2 does not change it). Points, 95% t-interval.
+Damage = R2 arm minus R2 control on the same network; ours - Beta paired by training seed, Holm over 3.
+
+  badmouth   honest_below: ours+R2 +0.04 [-0.03, +0.10] p=0.2619
+             Beta +4.85 [+4.54, +5.15] p=0.0000; ours+R2 - Beta -4.81 [-5.15, -4.47] p=0.0000* -> PASS
+             (stored, ours without R2: +0.03 [-0.05, +0.11] p=0.4476)
+  framing    honest_below: ours+R2 -0.08 [-0.13, -0.02] p=0.0131
+             Beta +11.51 [+11.05, +11.97] p=0.0000; ours+R2 - Beta -11.59 [-12.07, -11.10] p=0.0000* -> PASS
+             (stored, ours without R2: -0.06 [-0.15, +0.03] p=0.1691)
+  colluding  steady_sc_exposure: ours+R2 +0.06 [-0.05, +0.16] p=0.2531
+             Beta +0.47 [+0.37, +0.58] p=0.0000; ours+R2 - Beta -0.41 [-0.58, -0.25] p=0.0004* -> PASS
+             (stored, ours without R2: -0.02 [-0.19, +0.16] p=0.8414)
+
+A3 under R2: 3/3 pass, ours significantly worse in 0 -> PASS  (* = significant after Holm over 3)
+
+  framing, sponsor RSU also lies, ours+R2: -0.08 [-0.13, -0.02] p=0.0131; - Beta -11.59 [-12.07, -11.10] p=0.0000
+
+R2 cost when every car is honest (R2 control minus stored control, ours, paired by network):
+  badmouth   honest_below           2.64 ->   2.59  diff -0.05 [-0.11, +0.01] p=0.1004
+  badmouth   steady_sc_exposure     8.93 ->   9.69  diff +0.76 [+0.46, +1.05] p=0.0002
+  badmouth   steady_sc_failed       4.26 ->   4.55  diff +0.29 [+0.16, +0.42] p=0.0007
+  framing    honest_below           2.66 ->   2.61  diff -0.05 [-0.12, +0.02] p=0.1422
+  framing    steady_sc_exposure     7.65 ->   7.96  diff +0.31 [+0.02, +0.59] p=0.0373
+  framing    steady_sc_failed       3.66 ->   3.80  diff +0.14 [+0.03, +0.26] p=0.0212
+  colluding  honest_below           2.57 ->   2.50  diff -0.07 [-0.18, +0.05] p=0.2387
+  colluding  steady_sc_exposure     5.87 ->   6.57  diff +0.70 [+0.54, +0.85] p=0.0000
+  colluding  steady_sc_failed       3.21 ->   3.55  diff +0.34 [+0.27, +0.41] p=0.0000
+
+Per run, ours under R2: receipts excluded by R2, fakes blocked/passed, urgent to attackers
+  badmouth   none_r2      excluded  5230.4  fakes    0.0/0.0  exposure  9.69
+  badmouth   badmouth_r2  excluded  5219.8  fakes    0.0/0.0  exposure  9.41
+  framing    none_r2      excluded  5125.6  fakes    0.0/0.0  exposure  7.96
+  framing    frame_r2     excluded  5117.0  fakes    0.0/0.0  exposure  8.57
+  colluding  none_r2      excluded  5039.5  fakes    0.0/0.0  exposure  6.57
+  colluding  strict_r2    excluded  5037.7  fakes   45.5/0.0  exposure  6.63

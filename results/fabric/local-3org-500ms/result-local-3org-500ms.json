@@ -1,0 +1,84 @@
+{
+  "batchTimeout": "500ms",
+  "rejected": {
+    "selfSigned": true,
+    "sameOperator": true,
+    "vehicleTimeWithoutSignature": true
+  },
+  "epochRootCommitMs": {
+    "n": 30,
+    "mean": 545.9,
+    "p50": 542,
+    "p95": 550,
+    "max": 665
+  },
+  "endorseMs": {
+    "n": 30,
+    "mean": 18.4,
+    "p50": 18,
+    "p95": 23,
+    "max": 23
+  },
+  "throughput": [
+    {
+      "offeredTps": 25,
+      "committedTps": 22.529681219033375,
+      "failed": 0,
+      "commitMs": {
+        "n": 241,
+        "mean": 319.71784232365144,
+        "p50": 321,
+        "p95": 514,
+        "max": 707
+      }
+    },
+    {
+      "offeredTps": 50,
+      "committedTps": 45.280855941918226,
+      "failed": 0,
+      "commitMs": {
+        "n": 474,
+        "mean": 192.72995780590716,
+        "p50": 191,
+        "p95": 335,
+        "max": 544
+      }
+    },
+    {
+      "offeredTps": 100,
+      "committedTps": 96.35790077430455,
+      "failed": 0,
+      "commitMs": {
+        "n": 1008,
+        "mean": 80.58730158730158,
+        "p50": 81,
+        "p95": 130,
+        "max": 540
+      }
+    },
+    {
+      "offeredTps": 200,
+      "committedTps": 165.3386454183267,
+      "failed": 0,
+      "commitMs": {
+        "n": 1743,
+        "mean": 58.695352839931154,
+        "p50": 58,
+        "p95": 84,
+        "max": 560
+      }
+    },
+    {
+      "offeredTps": 400,
+      "committedTps": 275.49568352148754,
+      "failed": 0,
+      "commitMs": {
+        "n": 2904,
+        "mean": 67.06060606060606,
+        "p50": 66,
+        "p95": 91,
+        "max": 551
+      }
+    }
+  ]
+}

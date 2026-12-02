@@ -1,0 +1,28 @@
+
+=== proposed: validation, mean over 5 networks x 5 seeds ===
+no-trust exposure 6.13%; qualifying limit (keep 75% of the advantage) 3.65%
+config                   to attackers %  failed %  missed %  all missed %  honest refused    refused: below / no rec / viol / flag (% of honest checks)
+sc0.60                             2.83      2.62      2.62          0.80            69.7                                  67.3 /   2.3 /   0.0 /   0.0 (current)
+sc0.60+fb                          2.58      2.50      2.50          0.77            69.5                                  67.2 /   2.3 /   0.0 /   0.0
+sc0.55                             2.75      2.02      2.02          0.66            66.0                                  63.6 /   2.3 /   0.0 /   0.0
+sc0.55+fb                          2.55      1.88      1.88          0.62            66.1                                  63.7 /   2.3 /   0.0 /   0.0
+sc0.50                             3.66      1.29      1.29          0.47             2.4                                   0.1 /   2.3 /   0.0 /   0.0  (over limit)
+sc0.50+fb                          3.66      1.29      1.29          0.47             2.4                                   0.1 /   2.3 /   0.0 /   0.0  (over limit)
+sc0.45                             3.43      1.25      1.25          0.46             2.3                                   0.0 /   2.3 /   0.0 /   0.0 <- chosen
+sc0.45+fb                          3.43      1.25      1.25          0.46             2.3                                   0.0 /   2.3 /   0.0 /   0.0
+sc0.60 eff0.25                     2.90      2.61      2.61          0.80            69.4                                  67.0 /   2.3 /   0.0 /   0.0
+sc0.60 eff0.45                     2.70      2.71      2.71          0.83            69.4                                  67.1 /   2.2 /   0.0 /   0.0
+
+=== betanet: validation, mean over 5 networks x 5 seeds ===
+no-trust exposure 6.13%; qualifying limit (keep 75% of the advantage) 4.18%
+config                   to attackers %  failed %  missed %  all missed %  honest refused    refused: below / no rec / viol / flag (% of honest checks)
+sc0.60                             3.53      1.16      1.16          0.45            60.5                                  58.1 /   2.3 /   0.0 /   0.0 (current)
+sc0.60+fb                          3.73      1.12      1.12          0.44            60.6                                  58.2 /   2.3 /   0.0 /   0.0
+sc0.55                             3.71      1.16      1.16          0.45            60.4                                  58.1 /   2.2 /   0.0 /   0.0
+sc0.55+fb                          3.57      1.08      1.08          0.43            60.4                                  58.0 /   2.3 /   0.0 /   0.0
+sc0.50                             3.72      0.79      0.79          0.35             2.5                                   0.2 /   2.3 /   0.0 /   0.0 <- chosen
+sc0.50+fb                          3.72      0.79      0.79          0.35             2.5                                   0.2 /   2.3 /   0.0 /   0.0
+sc0.45                             3.73      0.82      0.82          0.37             2.4                                   0.1 /   2.3 /   0.0 /   0.0
+sc0.45+fb                          3.73      0.82      0.82          0.37             2.4                                   0.1 /   2.3 /   0.0 /   0.0
+sc0.60 forget0.005                 3.66      1.10      1.10          0.43            60.4                                  58.1 /   2.3 /   0.0 /   0.0
+sc0.60 forget0.02                  3.70      1.16      1.16          0.45            60.6                                  58.3 /   2.3 /   0.0 /   0.0

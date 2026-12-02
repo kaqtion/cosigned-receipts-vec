@@ -1,0 +1,66 @@
+# The simulator end to end on a real Hyperledger Fabric network (D-47). Manual only.
+# Starts the Fabric test network (2 organisations, Raft) with 0.5 s blocks, deploys the full
+# VeriSched chaincode, starts fabric/bridge against it, and runs experiments/fabric_e2e.py:
+# held-out LuST traffic, simulated ledger against real Fabric, paced to the wall clock.
+name: fabric-e2e
+
+on:
+  workflow_dispatch:
+    inputs:
+      seeds:
+        description: "Number of seeds"
+        default: "3"
+      horizon:
+        description: "Seconds of traffic per run"
+        default: "120"
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Fabric binaries, images and samples
+        run: |
+          curl -sSLO https://raw.githubusercontent.com/hyperledger/fabric/main/scripts/install-fabric.sh
+          chmod +x install-fabric.sh
+          ./install-fabric.sh docker samples binary
+      - name: Use 0.5 s blocks, as the design does
+        run: |
+          sed -i "s/BatchTimeout: 2s/BatchTimeout: 500ms/" fabric-samples/test-network/configtx/configtx.yaml
+          grep -n "BatchTimeout" fabric-samples/test-network/configtx/configtx.yaml
+      - name: Start the network
+        working-directory: fabric-samples/test-network
+        run: ./network.sh up createChannel -c mychannel
+      - name: Deploy the chaincode
+        working-directory: fabric-samples/test-network
+        run: ./network.sh deployCC -ccn verisched -ccp ${{ github.workspace }}/fabric/chaincode -ccl javascript
+      - name: Start the bridge
+        working-directory: fabric/bridge
+        env:
+          CRYPTO_PATH: ${{ github.workspace }}/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com
+        run: |
+          npm install --no-audit --no-fund
+          nohup node server.js > bridge.log 2>&1 &
+          for i in $(seq 1 60); do curl -s localhost:7700/stats && break; sleep 1; done
+          echo
+      - name: Install the simulator
+        run: pip install -e .
+      - name: Run end to end
+        run: python -u -m experiments.fabric_e2e --seeds ${{ inputs.seeds }} --horizon ${{ inputs.horizon }}
+      - name: Bridge log
+        if: always()
+        run: tail -n 50 fabric/bridge/bridge.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fabric-e2e
+          path: |
+            results/fabric_e2e.json
+            fabric/bridge/bridge.log
