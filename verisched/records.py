@@ -161,6 +161,9 @@ class Receipt:
     cross_operator: bool = True
     """Enforce that attestation crosses an operator boundary. False only for the Step 2
     ablation that switches the rule off."""
+    relay_check: bool = False
+    """DisputeConfig.relay_check: a delivery claim on a receipt whose RSU relayed no result (no
+    result hash) and that the car did not sign is false, so the receipt is uncontested, not disputed."""
 
     # -- how the two accounts line up --------------------------------------------------------
 
@@ -177,6 +180,10 @@ class Receipt:
                 return ReceiptStatus.DISPUTED
             return ReceiptStatus.CORROBORATED
         if self.node_claim is None:
+            return ReceiptStatus.UNCONTESTED
+        if self.relay_check and self.result_hash is None:
+            # The result would have passed through the filing RSU, which saw none: the node's claim
+            # is contradicted by the one party that relayed the job, so the failure stands.
             return ReceiptStatus.UNCONTESTED
         return ReceiptStatus.DISPUTED
 

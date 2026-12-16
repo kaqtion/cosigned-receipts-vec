@@ -100,6 +100,8 @@ function receiptStatus(r) {
         return 'corroborated';
     }
     if (r.node_claim === null) return 'uncontested';
+    // Relay check: the filing RSU relayed no result, so the node's delivery claim is false.
+    if (r.relay_check && r.result_hash === null) return 'uncontested';
     return 'disputed';
 }
 
@@ -284,6 +286,8 @@ function applyRecords(state, records, now, cfg, io) {
             break;
         }
         case 'receipt': {
+            // The relay check is a rule of the chain, read from its stored config, never from the filer.
+            rec.relay_check = Boolean(cfg.disputes && cfg.disputes.relay_check);
             const why = validateReceipt(rec);
             if (why || (cfg.real_signatures && !verifySignatures(rec, state.keys))) {
                 s.rejected_receipts += 1;

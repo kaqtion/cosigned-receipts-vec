@@ -23,7 +23,8 @@ contribution-#3 ablation (D-20). Everything else is identical between the arms.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+import zlib
+from dataclasses import dataclass, field, replace
 from typing import Callable, Dict, List, Optional, Sequence
 
 from verisched import streams
@@ -1388,7 +1389,9 @@ class Simulation:
         framed = False
         if (self.cfg.attack.frame_rivals and delivered and not task.is_probe
                 and car_operator(task.vehicle_id, self.cfg.churn.n_operators) == "op00"
-                and operator_id != "op00"):
+                and operator_id != "op00"
+                and (self.cfg.attack.frame_share >= 1.0
+                     or _id_fraction("frame:" + (flight.node_id or "")) < self.cfg.attack.frame_share)):
             # The colluding sponsor's car claims the rival's helper never delivered.
             vehicle_signed_at = None
             framed = True
@@ -1417,6 +1420,15 @@ class Simulation:
             rsu_files_result = False
             self.witness["framed_rsu"] = self.witness.get("framed_rsu", 0) + 1
 
+        skew = self.cfg.disputes.clock_skew_s
+        if skew > 0:
+            # Clock-skew check: each device signs with its own fixed clock offset.
+            if vehicle_signed_at is not None:
+                vehicle_signed_at += _clock_offset(task.vehicle_id, skew)
+            if node_claim is not None:
+                node_claim = replace(node_claim, claimed_completed_at=node_claim.claimed_completed_at
+                                     + _clock_offset(flight.node_id or "", skew))
+
         signers = {attestor_id}
         if vehicle_signed_at is not None:
             signers.add(task.vehicle_id)
@@ -1435,6 +1447,7 @@ class Simulation:
             node_claim=node_claim,
             signers=frozenset(signers),
             timestamp_tolerance_s=self.cfg.disputes.timestamp_tolerance_s,
+            relay_check=self.cfg.disputes.relay_check,
             urgent=task.is_safety_critical,
             cross_operator=self.cfg.disputes.attestation != "off" and not unsigned,
         )
@@ -1732,6 +1745,17 @@ class Simulation:
                 if not self.probation.is_probationary(view.uncertainty):
                     self._graduated.add(node_id)
                     self.metrics.graduation_times.append(now - node.first_seen_at)
+
+
+def _id_fraction(key: str) -> float:
+    """A fixed number in [0, 1] from a hash of ``key`` (no random draw, so other streams stay paired)."""
+    return zlib.crc32(key.encode()) / 0xFFFFFFFF
+
+
+def _clock_offset(device_id: str, skew_s: float) -> float:
+    """A device's fixed clock offset in [-skew_s, +skew_s], from a hash of its id (no random draw)."""
+    u = zlib.crc32(("clock:" + device_id).encode()) / 0xFFFFFFFF
+    return skew_s * (2.0 * u - 1.0)
 
 
 def run_simulation(cfg: SimConfig, policy_name: str = "mct") -> RunResult:

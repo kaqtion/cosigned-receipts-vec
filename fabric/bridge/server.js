@@ -130,9 +130,14 @@ async function main() {
 
     function kick() { if (!pumping) pumping = pump(); return pumping; }
 
+    // CAPTURE=<file>: also append every /init config and /records epoch to a JSON-lines file, so the
+    // epoch benchmark (fabric/bench/epoch_bench.js) can replay real payloads. Off unless set.
+    const capture = (kind, body) => {
+        if (process.env.CAPTURE) require('node:fs').appendFileSync(process.env.CAPTURE, JSON.stringify({ kind, ...body }) + '\n');
+    };
     const handlers = {
-        'POST /init': async (body) => JSON.parse(await backend.submit('InitLedger', JSON.stringify(body.config))),
-        'POST /records': async (body) => { queue.push({ ...body, received: Date.now() }); kick(); return { queued: queue.length }; },
+        'POST /init': async (body) => { capture('init', body); return JSON.parse(await backend.submit('InitLedger', JSON.stringify(body.config))); },
+        'POST /records': async (body) => { capture('records', body); queue.push({ ...body, received: Date.now() }); kick(); return { queued: queue.length }; },
         'POST /flush': async () => { while (queue.length > 0 || pumping) await kick(); return { flushed: true }; },
         'POST /views': async (body) => JSON.parse(await backend.evaluate('GetViews', JSON.stringify(body))),
         'GET /stats': async () => ({

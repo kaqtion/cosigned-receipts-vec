@@ -13,6 +13,11 @@ car's. The trust feeds a graph-attention MAPPO scheduler (one agent per RSU), an
 on Hyperledger Fabric. The experiments compare this with Beta reputation, filtered or not, when cars lie
 about the service they received.
 
+The final design adds two rules to the receipts: R2 (a receipt is not scored when the relaying RSU belongs to
+the car's operator) and the relay check (a helper's delivery claim counts as a failure when the RSU relayed no
+result). The project's final report (CS F376 Design Project, BITS Pilani, Dubai Campus) uses this final
+design; its numbers come from `results/tuned_dec7_report.txt` and `results/final_report_numbers.txt`.
+
 Everything here is test-only on saved networks, except for the training scripts. Every result in the
 paper can be recomputed from the stored per-run files in a few minutes.
 
@@ -56,6 +61,9 @@ Each command reads `results/*.jsonl` and writes the report named next to it.
 | Lying RSU, honest-refused split, RSU-checked Beta, threshold rule | `python -m experiments.tuned_report rev` | `tuned_rev_report.txt` |
 | Dishonest requesters with rule R2 | `python -m experiments.tuned_report r2` | `tuned_r2_report.txt` |
 | Deleting failure receipts (central database vs ledger) | `python -m experiments.tuned_report b1` | `tuned_b1_report.txt` |
+| Runs of 3 Dec: threshold rule on 20 seeds, ours + R2 with honest requesters, two operators, clock offsets | `python -m experiments.tuned_report dec3` | `tuned_dec3_report.txt` |
+| Final design (R2 + relay check): honest and dishonest requesters, five fresh test seeds, deletion, operator count, clocks, ablations, attacker share, short stays, adaptive attackers | `python -m experiments.tuned_report dec7` | `tuned_dec7_report.txt` |
+| Final report: final design against each comparator at 25% attackers, standard measures | `python -m experiments.final_report_numbers` | `final_report_numbers.txt` |
 | Ledger timing on Fabric | measured; see below | `results/fabric/local-2org-500ms/`, `local-3org-500ms/` |
 
 On Windows, set `PYTHONIOENCODING=utf-8` first.
@@ -69,6 +77,7 @@ they stopped (finished jobs are skipped).
 # test runs on the saved networks and the frozen gates (experiments/gate_frozen.json)
 python -u -m experiments.tuned_run default a3 a3f att ablations rev b1 r2
 python -u -m experiments.tuned_run --smoke r2          # a 2-minute run of every cell, not a result
+python -u -m experiments.tuned_run rule20 dec3 dec7core dec7more dec7fresh   # runs of 3 and 7 Dec
 
 # gate tuning on validation seeds, and the rule margins on the training window
 python -u -m experiments.tune_gate

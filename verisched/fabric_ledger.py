@@ -71,6 +71,7 @@ def receipt_record(r: Receipt) -> dict:
             "claimed_completed_at": r.node_claim.claimed_completed_at},
         "signers": sorted(r.signers), "clock_source": r.clock_source, "urgent": r.urgent,
         "timestamp_tolerance_s": r.timestamp_tolerance_s,
+        "relay_check": r.relay_check,
         "signatures": [[p, base64.b64encode(s).decode()] for p, s in r.signatures],
     })
 

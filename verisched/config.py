@@ -247,6 +247,18 @@ class DisputeConfig:
     car's operator as well as the helper's. A receipt whose co-signing RSU belongs to the car's
     operator is not scored at all. Off is the strict rule as run in Stage 2 and A3."""
 
+    relay_check: bool = False
+    """Relay check (supervisor review, 7 Dec; docs/review-dec-checks.md, "Runs of 7 Dec"): every result
+    returns through the local RSU, so when the RSU relayed no result and the car did not sign, the
+    helper's signed delivery claim is false. The receipt then counts as an undelivered job against the
+    helper instead of becoming a dispute. A car's denial of a result the RSU did relay stays a dispute.
+    Off reproduces every earlier run."""
+
+    clock_skew_s: float = 0.0
+    """Clock-skew check (docs/review-dec-checks.md, "Runs of 3 Dec"): every car and helper signs
+    times with its own clock, offset by a fixed amount in [-clock_skew_s, +clock_skew_s] drawn
+    from a hash of its id (no random draw, so the rest of the run stays paired). 0 = synchronised."""
+
     timestamp_tolerance_s: float = 0.01
     """A vehicle's delivery time more than this after the node's own signed completion claim
     turns the receipt into a dispute that scores nobody (D-33). Honest parties agree to the
@@ -738,6 +750,12 @@ class AttackConfig:
     """With frame_rivals (review check (a), docs/review-dec-checks.md): when the RSU filing a
     framed receipt is the sponsor's own, it also drops the helper's completion claim, so the
     car's "never arrived" stands undisputed. Off reproduces frame_rivals unchanged."""
+
+    frame_share: float = 1.0
+    """With frame_rivals (adaptive framing, 7 Dec): the sponsor frames only this share of rival
+    helpers, chosen by a hash of the helper's id (no random draw), so that each framing car disputes
+    with at most about half of the parties it deals with and is not set aside as withholding.
+    1.0 frames every rival helper and reproduces frame_rivals unchanged."""
     """Fake jobs per second per attacker, spread round-robin over its fake cars."""
 
     mix: tuple = ()

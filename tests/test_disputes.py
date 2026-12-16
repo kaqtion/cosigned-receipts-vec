@@ -175,3 +175,18 @@ def test_decayed_counterparties_leave_the_coverage_denominator():
     assert registry.nodes["fog-1"].interactions_with == {}, (
         "faded counterparties must be dropped, or coverage keeps shrinking against ghosts"
     )
+
+
+def test_relay_check_turns_a_false_claim_into_a_failure_but_keeps_a_denied_delivery_disputed():
+    """Relay check (7 Dec): the RSU relayed no result, so the helper's claim is false; a car that denies
+    a result the RSU did relay is still only a dispute; off reproduces the old rule."""
+    from dataclasses import replace
+    from verisched.records import ReceiptStatus
+    base = Receipt(task_id="t", node_id="fog-1", vehicle_id="car-1", attestor_rsu_id="rsu-1",
+                   subject_operator="op1", attestor_operator="op2", assigned_at=0.0, deadline_at=0.04,
+                   vehicle_signed_at=None, result_hash=None,
+                   node_claim=CompletionClaim("t", "fog-1", 0.03, "h:t"), signers=frozenset({"rsu-1"}),
+                   timestamp_tolerance_s=0.01, relay_check=True)
+    assert base.status is ReceiptStatus.UNCONTESTED and not base.delivered
+    assert replace(base, result_hash="h:t").status is ReceiptStatus.DISPUTED
+    assert replace(base, relay_check=False).status is ReceiptStatus.DISPUTED

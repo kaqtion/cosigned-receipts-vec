@@ -43,6 +43,7 @@ import argparse
 import hashlib
 import json
 import pickle
+import re
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import replace
@@ -201,10 +202,31 @@ def v2(cfg, method: str):
 
 
 def setting_cfg(setting: str, arm: str, attack: str, method: str, window=LUST_TEST):
-    # Rule R2 (docs/review-dec-checks.md): an arm ending in "_r2" is that arm with R2 switched on.
-    r2 = arm.endswith("_r2")
-    arm = arm[:-3] if r2 else arm
+    # Arm suffixes (docs/review-dec-checks.md): "_r2" switches rule R2 on; "_ops<n>" sets the number of
+    # operators; "_skew<ms>" gives every device a fixed clock offset of up to that many ms. Each is that
+    # arm with the one change, and suffixes may be combined in any order.
+    # Runs of 7 Dec: "_rc" switches the relay check on; "_fs<pct>" frames only that share of rival helpers.
+    r2, rc, n_ops, skew_ms, frame_share = False, False, None, 0.0, 1.0
+    while True:
+        m = re.search(r"_(r2|rc|ops\d+|skew\d+|fs\d+)$", arm)
+        if not m:
+            break
+        tok, arm = m.group(1), arm[:m.start()]
+        if tok == "r2":
+            r2 = True
+        elif tok == "rc":
+            rc = True
+        elif tok.startswith("ops"):
+            n_ops = int(tok[3:])
+        elif tok.startswith("fs"):
+            frame_share = int(tok[2:]) / 100.0
+        else:
+            skew_ms = float(tok[4:])
     cfg = base_world(attack, method, window)
+    if n_ops is not None:
+        cfg = replace(cfg, churn=replace(cfg.churn, n_operators=n_ops))
+    if skew_ms:
+        cfg = replace(cfg, disputes=replace(cfg.disputes, clock_skew_s=skew_ms / 1000.0))
     if setting == "att10" or setting == "att40":
         cfg = replace(cfg, churn=replace(cfg.churn, attacker_fraction=0.10 if setting == "att10" else 0.40))
     elif setting == "corridor2":
@@ -256,6 +278,10 @@ def setting_cfg(setting: str, arm: str, attack: str, method: str, window=LUST_TE
         cfg = replace(cfg, trust=replace(cfg.trust, rating_filter={**FILTERED, **RSU_CHECKED}[method]))
     if r2:
         cfg = replace(cfg, disputes=replace(cfg.disputes, cosigner_not_car_operator=True))
+    if rc:
+        cfg = replace(cfg, disputes=replace(cfg.disputes, relay_check=True))
+    if frame_share < 1.0:
+        cfg = replace(cfg, attack=replace(cfg.attack, frame_share=frame_share))
     return cfg
 
 

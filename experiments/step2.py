@@ -57,6 +57,9 @@ TYPES = {
     "subtle": dict(lies_about_resources=True, queue_lie_fraction=0.7, capability_lie_aggression=0.27),
     "camouflaged": dict(lies_about_resources=True, camouflage=True, queue_lie_fraction=0.0),
     "careful": dict(),
+    # Adaptive attacker (7 Dec): drops 20% of its urgent jobs and contests each, staying under the
+    # urgent detector's 25% dispute-rate threshold. Not in SEVEN; run only where named.
+    "careful20": dict(drop_prob=0.2),
     "on-off": dict(lies_about_resources=True, queue_lie_fraction=0.7, capability_lie_aggression=0.27,
                    on_off=True, knowledge=AttackerKnowledge.K2_STATE),
     "delayed": dict(drop_prob=0.0, delay_factor=3.0),

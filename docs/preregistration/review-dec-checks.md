@@ -176,3 +176,170 @@ urgent failed), and the framing row with the lying RSU (`frame_rsu_r2`, already 
 
 Not rerun under R2, and the paper says so: the Stage 2 seven-attack comparison, the scale tests, the ablations and
 B1. They describe the method without R2.
+
+## Runs of 3 Dec 2026 (compute cap 6 h): design and decision rules, fixed before any of these runs
+
+Test-only on the saved Stage 2 networks and the frozen tuned gates. Ours runs with R2 (the final design)
+unless stated. Phase `rule20` -> results/rule20_runs.jsonl; phase `dec3` -> results/review_runs.jsonl.
+Report: `python -m experiments.tuned_report dec3`. Arm suffixes: `_r2` (R2 on), `_ops<n>` (n operators),
+`_skew<ms>` (clock offsets); each arm differs from its base arm only there (checked for every cell; every
+existing cell builds the same config as before).
+
+**1. Threshold rule on 20 seeds (`rule20`).** The best rule and plain Beta in the six A3 cells, on 15
+fresh test seeds (88001 ... 88237, never used by any step), added to the 5 stored ones. Rule as in (i):
+the rule holds up in a setting if its damage has a 95% interval over the 20 seeds that includes or lies
+below 0. Also reported: rule minus plain Beta, paired by seed. The 20-seed result replaces the 5-seed one in
+the paper.
+
+**2. Ours + R2 with honest requesters (`dec3`, default setting, 7 attackers, 10 networks x 5 seeds).**
+(a) Against Beta in our scheduler (stored tuned rows): the tuned default rule unchanged (Holm over the 7
+attackers on exposure; better = significantly lower exposure with the failed-jobs interval below +0.5
+points; worse = significantly higher exposure or failed-jobs interval above +0.5). (b) R2's cost: ours + R2
+minus ours (stored tuned rows), paired by network, exposure and urgent failed per attacker, reported.
+
+**3. Two operators instead of six (`dec3`, framing world).** With 2 operators the sponsor op00 owns the
+RSUs of zones 1 and 3 (2 of 3), and half the cars: a stress test of R2. Ours + R2: control `none_ops2_r2`
+and the lying-RSU arm `frame_rsu_ops2_r2`; Beta in our scheduler: `none_ops2` and `frame_ops2` (Beta does
+not use the helper's claim, so its lying-RSU world is its framing world). Damage = honest refused, arm minus
+control, paired by network. **Ours + R2 holds with two operators** if its damage interval includes or lies
+below 0 and it is significantly lower than Beta's (paired by training seed). Otherwise the paper states the
+limit. Also reported: exposure, receipts excluded by R2.
+
+**4. Clock skew (`dec3`, bad-mouthing control world, ours + R2).** Every car and helper signs times with a
+fixed clock offset in [-10, +10] ms (so two clocks can differ by up to 20 ms, against the 10 ms dispute
+tolerance). Compared with the stored `none_r2` arm, paired by network: honest refused, exposure, urgent
+failed. **Robust to +-10 ms skew** if all three difference intervals lie within +-0.5 points; otherwise the
+sensitivity is reported and the paper states the clock synchronisation the design needs.
+
+Run order: rule20, then dec3 (2, 3, 4). About 180 rule runs (minutes) and 600 learned runs (about 5 h).
+
+## Runs of 4 Dec 2026: design, decision rules and predictions, fixed before any of these runs
+
+Test-only on the saved Stage 2 networks and the frozen tuned gates; ours runs with R2. Phase `dec4` ->
+results/review_runs.jsonl; report `python -m experiments.tuned_report dec4`. No new simulator code: the
+cells use the existing arm suffixes `_r2`, `_ops<n>`, `_skew<ms>`. Checked before any run
+(scratch config check): every dec4 cell builds a config that differs from its base arm only in the fields
+its suffixes name. Queued in this order, so the run can be stopped early with the most important cells done:
+1. clock offsets, 2. three and four operators, 3. deletion under R2, 4. ablated models, 5. ten operators.
+Size: 1,430 runs (about 7 h on this PC); without item 5, 1,230 runs.
+
+The predictions below come from Propositions 5 and 6 of the paper (Security Analysis), written before
+these runs. A failed prediction is reported as failed; the rule, not the prediction, decides the verdict.
+
+**1. Clock offsets (bad-mouthing control world).** Arms `none_skew<a>_r2` for a = 2, 4, 5, 6, 8 ms (0 and
+10 are stored: `none_r2`, `none_skew10_r2`). Compared with `none_r2`, paired by network: honest refused,
+exposure, urgent failed. **Robust at a** if all three difference intervals lie within +-0.5 points (the
+3 Dec rule unchanged). Reported: the largest a such that every offset up to a is robust, and honest helpers
+flagged by the detector per run. *Prediction (Proposition 6):* in the simulator an honest helper's
+completion claim carries its delivery time, so with offsets of at most a per device an honest delivery is
+disputed only if two offsets differ by more than the 10 ms tolerance, impossible for a <= 5 ms. Predicted:
+no honest helper flagged and robust at 2, 4 and 5 ms. (Offsets also shift the car's signed time and so the
+timeliness signal by up to a; that is why the rule, not the prediction, decides.)
+
+**2. Operator count (framing world, sponsor's RSU lies).** n = 3, 4 (and 10, item 5). With n operators
+the sponsor op00 owns the RSU of zone 1 only (RSU k belongs to operator k mod n) and 1/n of the cars:
+33.3%, 25%, 10%. Ours + R2: `none_ops<n>_r2`, `frame_rsu_ops<n>_r2`; Beta in our scheduler: `none_ops<n>`,
+`frame_ops<n>`. **Holds at n** if ours + R2's damage (honest refused) has an interval that includes or
+lies below 0 and is significantly lower than Beta's, paired by training seed (the two-operator rule
+unchanged). Reported: honest helpers flagged per run, receipts framed and excluded by R2. *Prediction
+(Proposition 5):* framing alone can bar an honest helper only if the framing cars are not set aside as
+withholding (their dispute coverage at most 50%) and they are more than 35% of the distinct cars the
+helper served. With cars spread evenly, a framing car disputes with about (n-1)/n of its counterparties
+and the sponsor's cars are about 1/n of a helper's, so both hold only near n = 2. Predicted: holds at
+n = 3, 4 and 10.
+
+**3. Deletion under R2.** B1 rerun with R2: `tamper / central_r2, ledger_r2` (careful attackers), against
+the stored R2 collusion control `colluding / none_r2`. Rule as B1: the ledger protects if its damage on
+urgent jobs sent to attackers is significantly lower than the central database's (paired by network); the
+damage it leaves is reported as measured.
+
+**4. Ablated models with dishonest requesters, R2 on.** No-GNN and scalar trust (8 networks each) in the
+three A3 settings: `badmouth / none_r2, badmouth_r2`; `framing / none_r2, frame_rsu_r2`;
+`colluding / none_r2, strict_r2`. Damage = R2 arm minus R2 control on the same network. Per model:
+**holds up** in a setting if its damage interval includes or lies below 0; **passes against Beta in our
+scheduler** by the A3 rule (damage minus Beta's stored damage, paired by training seed over the 8 shared
+networks, Holm over 3; at least 2 of 3 significantly lower, none higher). Also reported: model minus
+ours + R2, paired by training seed. Fixed interpretation: if both models hold up in all three settings,
+the paper states that the protection against lying requesters does not depend on the graph encoder or on
+the four dimensions; otherwise it states where it does.
+
+**5. Ten operators.** As item 2 with n = 10. Lowest priority; dropped if time runs out.
+
+Not run, and the paper says so: retraining with R2 or at the tuned floor, attacker shares with R2, filter
+tuning, a Beta + R2 check, fresh seeds.
+
+**Fabric epoch batches (no simulator runs).** Separate from the 1,430 runs: real epoch payloads are
+captured once from the in-memory bridge (`CAPTURE=... MOCK=1 node fabric/bridge/server.js` with
+`experiments.fabric_eval`), then replayed on the three-organisation network as ApplyEpoch transactions
+of 1, 25, 50, 90, 150 and 250 receipts (30 transactions each, one at a time, fresh run namespace per
+size; `fabric/bench/epoch_bench.sh`). Reported per size: commit latency mean / p50 / p95, endorsement
+latency, payload bytes, records per transaction, receipts per second at one transaction at a time.
+The paper's commit claim is replaced by the measured value for 50 to 90 receipts.
+
+**5 Dec 2026: the 4 Dec runs were cancelled before any ran.** No `dec4` cell and no Fabric epoch-batch
+benchmark was run; the paper reports none of them. Propositions 5 and 6 stay in the paper as analysis,
+with the operator counts and clock offsets they predict stated as untested.
+
+## Runs of 7 Dec 2026 (supervisor review): design and decision rules, fixed before any of these runs
+
+**Design change, adopted before any run with it: the relay check.** Every result returns through the
+local RSU (A3). When that RSU relayed no result and the car did not sign, the helper's signed delivery
+claim is false: the receipt counts as an undelivered job against the helper instead of becoming a
+dispute. A car's denial of a result the RSU did relay stays a dispute. Simulator:
+`disputes.relay_check` (arm suffix `_rc`); chaincode: `receiptStatus`, with the flag read from the chain's
+stored config, never from the filer; parity tests run with it off and on (all pass). Motivated by the
+supervisor's review (item 3), not by any result with it. **Final design = ours + R2 + relay check**
+("final" below). Existing cells build identical configs (checked: a stored run reproduces 61/61 fields).
+
+Adaptive attacks added (item 2): `careful20`, a careful attacker that drops 20% of its urgent jobs and
+contests each, under the urgent detector's 25% dispute-rate threshold; `_fs50`, a framing sponsor that
+frames only half of the rival helpers (chosen by a hash of the helper id), so each framing car disputes
+with well under half of the parties it deals with and is not set aside as withholding.
+
+Test-only on the saved Stage 2 networks and frozen tuned gates. Phases `dec7core`, `dec7more` ->
+results/review_runs.jsonl (stored test seeds); `dec7fresh` -> results/fresh_runs.jsonl on five seeds never
+used by any step (89003, 89017, 89021, 89051, 89057). Order: dec7core, dec7fresh, dec7more (4,310 runs,
+about 21 h; dec7more is in priority order and may be stopped early). Not run: REVS / REVS-T (only the
+abstracts are available, so a faithful reimplementation is not possible), operator-selective attackers.
+
+**1. Adaptive helper (dec7core).** careful20, default setting, 10 networks x 5 seeds: ours + R2 (`-_r2`),
+final (`-_r2_rc`), Beta in our scheduler (`-`). Paired by training seed, exposure and urgent failed.
+*Ours + R2 is vulnerable* if its exposure is significantly higher than Beta's. *The relay check closes the
+attack* if final's exposure is significantly lower than ours + R2's and not significantly higher than Beta's.
+
+**2. Final with honest requesters (dec7core).** Default setting, 7 attackers. Against Beta in our scheduler
+(stored tuned rows): the tuned default rule unchanged (Holm over 7 on exposure; better = significantly lower
+exposure with the failed interval below +0.5 points; worse = significantly higher exposure or failed
+interval above +0.5). The gap closes on an attacker if final is not worse there by this rule. Also reported:
+final minus ours + R2 (stored dec3 rows) per attacker, unadjusted, and the averages over the 7 attackers.
+
+**3. Final under dishonest requesters (dec7core).** The A3 rule unchanged: damage = arm minus control on the
+same network; final minus Beta's stored damage, paired by training seed, Holm over 3; passes if at least 2
+of 3 significantly lower and none higher. Framing is run with the lying RSU (`frame_rsu`). Also reported:
+whether every damage interval lies within +-0.5 points (the margin, fixed here, for "no measurable damage").
+
+**4. Confirmation on fresh seeds (dec7fresh).** Final and Beta, both on the fresh seeds: rule 2 and rule 3
+unchanged, plus the +-0.5 margin. The paper's headline claims are stated from these runs if they agree with
+dec7core; if they disagree, both are reported.
+
+**5. Deletion with the final design (dec7more).** `tamper / central_r2_rc, ledger_r2_rc` against the final
+collusion control `colluding / none_r2_rc` (rule 3's control). The B1 rule unchanged.
+
+**6. Adaptive framing (dec7more).** Final `frame_rsu_fs50_r2_rc` against `none_r2_rc` (framing control),
+Beta `frame_fs50` against its stored `none`. Holds if final's damage (honest refused) has an interval that
+includes or lies below 0 and is significantly lower than Beta's. Prediction (Proposition 5): holds, since
+the sponsor's cars are about 1/6 of a helper's, under the 35% coverage threshold.
+
+**7. Operator count and clocks with the final design (dec7more).** n = 2, 3, 4 operators, framing world with
+the lying RSU; Beta n = 3, 4 (n = 2 stored). The two-operator rule unchanged, per n. Prediction
+(Proposition 5): does not hold at n = 2, holds at n = 3 and 4. Clock offsets +-10 ms, bad-mouthing control
+world: the 3 Dec robustness rule unchanged (all three intervals within +-0.5 points); prediction: not robust
+(the relay check does not touch delivered jobs).
+
+**8. Ablations with the final design (dec7more).** No-GNN and scalar trust, default setting, 7 attackers,
+8 networks: per attacker, final minus the ablation, paired by training seed, unadjusted, as in Stage 2.
+Reported, not claimed.
+
+**9. Attacker share and short stays with the final design (dec7more).** 10% and 40% attackers: the honest
+claim rule against each stored comparator (Holm over the comparators; at least 5 of 7, 2 unseen). Short
+stays (10 s), camouflaged and careful: final minus per-RSU final, paired, reported.

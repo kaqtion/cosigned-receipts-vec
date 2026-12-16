@@ -27,10 +27,10 @@ HARNESS = Path(__file__).resolve().parent.parent / "fabric" / "chaincode" / "tes
 pytestmark = pytest.mark.skipif(NODE is None, reason="Node.js not installed")
 
 
-def random_run(seed: int):
+def random_run(seed: int, relay_check: bool = False):
     rng = random.Random(seed)
     cfg = SimConfig()
-    cfg = replace(cfg, disputes=replace(cfg.disputes, urgent_detector=True))
+    cfg = replace(cfg, disputes=replace(cfg.disputes, urgent_detector=True, relay_check=relay_check))
     nodes = [f"fog-{i}" for i in range(6)]
     cars = [f"car-{i}" for i in range(12)]
     epochs, now = [], 0.0
@@ -45,14 +45,17 @@ def random_run(seed: int):
             t = now - rng.uniform(0, 0.3)
             if kind < 0.5:
                 disputed = rng.random() < 0.4
+                # With the relay check on, a claim on a receipt the RSU relayed no result for is false;
+                # half of the contested receipts carry a relayed result, so both branches are exercised.
+                relayed = disputed and rng.random() < 0.5
                 receipt = Receipt(
                     task_id=f"t{e}-{len(records)}", node_id=node, vehicle_id=car, attestor_rsu_id="rsu-1",
                     subject_operator="op1", attestor_operator="op2", assigned_at=t - 0.03,
                     deadline_at=t + 0.01, vehicle_signed_at=None if disputed else t,
-                    result_hash=None if disputed else "h",
+                    result_hash="h" if (relayed or not disputed) else None,
                     node_claim=CompletionClaim("x", node, t, "h") if disputed else None,
                     signers=frozenset({"rsu-1"} if disputed else {"rsu-1", car}),
-                    urgent=rng.random() < 0.6, timestamp_tolerance_s=0.01)
+                    urgent=rng.random() < 0.6, timestamp_tolerance_s=0.01, relay_check=relay_check)
                 records.append(("receipt", receipt))
             else:
                 evidence = {d: round(rng.random(), 3) for d in rng.sample(list(TrustDim), rng.randint(1, 4))}
@@ -99,9 +102,10 @@ def js_side(cfg, epochs, query_now, ids):
     return json.loads(result.stdout)
 
 
+@pytest.mark.parametrize("relay_check", [False, True])
 @pytest.mark.parametrize("seed", [1, 2, 3, 4, 5])
-def test_chaincode_trust_and_flags_match_the_simulator(seed):
-    cfg, nodes, epochs, query_now = random_run(seed)
+def test_chaincode_trust_and_flags_match_the_simulator(seed, relay_check):
+    cfg, nodes, epochs, query_now = random_run(seed, relay_check)
     expected_views, expected_flags = python_side(cfg, epochs, query_now, nodes)
     got = js_side(cfg, epochs, query_now, nodes)
     assert set(got["flags"]) == expected_flags

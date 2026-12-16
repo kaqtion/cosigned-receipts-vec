@@ -1,0 +1,17 @@
+Final design, default setting (25% attackers): attackers (of 7) with significantly lower exposure,
+Holm over the 5 comparators; a claim needs 5 of 7 with 2 unseen
+  default vs no-trust               4/7 (2 unseen) -> fail   camouflaged, on-off, careful, delayed
+  default vs best rule              6/7 (3 unseen) -> PASS   subtle, camouflaged, on-off, careful, delayed, manipulation
+  default vs plain Beta             7/7 (3 unseen) -> PASS   obvious, subtle, camouflaged, on-off, careful, delayed, manipulation
+  default vs Beta in our scheduler  1/7 (0 unseen) -> fail   on-off
+  default vs per-RSU                5/7 (2 unseen) -> PASS   subtle, camouflaged, on-off, careful, delayed
+
+Standard measures, default setting, mean over the seven attackers
+  method                     to attackers %  urgent failed %         harmed %         missed %           p95 ms        energy mJ
+  ours (final)                         5.84             2.81             2.74             0.44            32.48            38.67
+  ours + R2                            7.08             3.40             3.33             0.58            32.33            38.67
+  Beta in our scheduler                6.29             2.71             2.63             0.46            32.15            38.48
+  no-trust                            11.09             5.11             5.04             1.03            32.55            38.48
+  best rule                           10.19             6.21             5.47            10.74            35.09            68.46
+  plain Beta                          19.35            10.75            10.43            10.95            34.95            72.19
+  MCT                                 42.19            26.42            26.36            15.60            42.30            46.09

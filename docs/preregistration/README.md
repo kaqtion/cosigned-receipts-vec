@@ -14,7 +14,11 @@ supervisor's emails and to file paths in that repository.
 | `review-dec-checks.md`, sections (a)–(i) | Lying RSU and rule R2; honest-refused split; RSU-checked Beta; threshold rule | 1 Dec 2026 | `9358426` |
 | `review-dec-checks.md`, section B1 | Deleting failure receipts: central database against ledger | 1 Dec 2026 | `f9ad13f` |
 | `review-dec-checks.md`, section "R2 adopted" | Rerun of the dishonest-requester settings with R2 | 2 Dec 2026 | `2a34759` |
+| `review-dec-checks.md`, section "Runs of 3 Dec" | Threshold rule on 20 seeds; ours + R2 with honest requesters; two operators; clock offsets | 3 Dec 2026 | `bf321fe` |
+| `review-dec-checks.md`, section "Runs of 4 Dec" | Cancelled on 5 Dec before any of its runs; nothing reported | 4 Dec 2026 | -- |
+| `review-dec-checks.md`, section "Runs of 7 Dec" | Relay check (final design); final design in every setting, on stored and five fresh test seeds | 7 Dec 2026 | SHA-256 of the rules and code recorded before the runs: `results/dec7_rules_hash.txt` |
 
 The paper states where a decision followed a result: the gates were tuned after the Stage 2 test results
 showed the designed gate refusing most honest helpers, and rule R2 was added after the lying-RSU test
-broke the first design.
+broke the first design. The relay check was added after the supervisor's review of 7 Dec, before any run
+that used it.

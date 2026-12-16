@@ -1,0 +1,4 @@
+Rules and code for the Runs of 7 Dec, recorded before any of these runs: 2026-12-07T19:16:53+04:00
+sha256 docs/review-dec-checks.md: 9d77d324ce57dba38c96b268c6e3c9a74ab39518cb3b275a464e5e4cc4ccd810
+sha256 of git diff HEAD (code + rules): 8df289a69f0351f2f4afa051b92fed563a8d2fb8d356ffedfd324f108d54ab7e
+HEAD: bf321fe8c6d235e21ce35d7ba2febe538f2a72c4
