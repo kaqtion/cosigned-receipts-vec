@@ -3,7 +3,7 @@
 Code, trained networks, per-run results and analysis rules for the paper
 
 > R. Kapur, H. Arora and A. Kaur, "Co-Signed Receipts for Helper Trust in Vehicular Edge Computing Under
-> Dishonest Requesters," submitted to *IEEE Access*.
+> Dishonest Requesters," in preparation for submission to *IEEE Access*.
 
 A car offloads an urgent job to a *helper*: another vehicle or a roadside edge server. In the paper, a
 helper's trust is built only from execution receipts the helper cannot write itself. Each receipt compares
